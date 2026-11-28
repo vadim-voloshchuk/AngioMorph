@@ -1,4 +1,5 @@
 from pathlib import Path
+
 import polars as pl
 
 
@@ -12,10 +13,13 @@ def process_split(src: Path) -> tuple[pl.DataFrame, pl.DataFrame]:
     if src.suffix != ".json":
         raise ValueError(f"Файл в формате {src.suffix} не поддерживается")
 
-    data = pl.read_json(src)
-    df = pl.DataFrame(data)
+    df = pl.read_json(src)
 
-    df_users = (df.filter(pl.col("type") == "user").select("user_id", "name"))
-    df_devices = (df.filter(pl.col("type") == "device").select("device_id", "os"))
+    def split(entity_type: str) -> pl.DataFrame:
+        subset = df.filter(pl.col("type") == entity_type).drop("type")
+        null_counts = subset.null_count().row(0)
+        return subset.drop(
+            [name for name, count in zip(subset.columns, null_counts) if count == subset.height]
+        )
 
-    return df_users, df_devices
+    return split("user"), split("device")
