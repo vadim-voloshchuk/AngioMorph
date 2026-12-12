@@ -35,7 +35,9 @@ def expected_dataframe() -> pl.DataFrame:
     })
 
 
-def test_process_massive_logs(test_csv_file: Path, expected_dataframe: pl.DataFrame, tmp_path: Path):
+def test_process_massive_logs(
+    test_csv_file: Path, expected_dataframe: pl.DataFrame, tmp_path: Path
+):
     output_file = tmp_path / "output_logs.parquet"
     
     # 1. Запускаем ваш ETL-пайплайн

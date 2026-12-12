@@ -4,6 +4,22 @@
 !README.md
 !requirements.txt
 
+!tasks/
+!tasks/**/
+!tasks/**/*.py
+
+!tasks_2/
+!tasks_2/**/
+!tasks_2/**/*.py
+
+!tasks_3/
+!tasks_3/**/
+!tasks_3/**/*.py
+
+!tasks_4/
+!tasks_4/**/
+!tasks_4/**/*.py
+
 !3d/
 !3d/*.py
 !3d/*.md
