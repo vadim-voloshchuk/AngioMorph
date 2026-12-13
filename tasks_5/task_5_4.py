@@ -8,7 +8,36 @@ import pytest
 
 
 def plot_kazan_dual_axis(df: pl.DataFrame) -> plt.Figure:
-    raise NotImplementedError
+    kazan_df = (
+        df.filter(pl.col("region") == "Казань")
+        .sort("date")
+        .with_columns(
+            pl.col("revenue").rolling_mean(window_size=7, min_samples=1).alias("roll7_mean"),
+            pl.col("revenue").cum_sum().alias("cum_revenue"),
+        )
+    )
+
+    fig, ax1 = plt.subplots(figsize=(10, 5))
+
+    (l1,) = ax1.plot(
+        kazan_df["date"], kazan_df["roll7_mean"], color="tab:blue", label="Скользящее среднее 7 дн."
+    )
+    ax1.set_xlabel("Дата")
+    ax1.set_ylabel("Скользящее среднее выручки", color="tab:blue")
+
+    ax2 = ax1.twinx()
+    (l2,) = ax2.plot(
+        kazan_df["date"], kazan_df["cum_revenue"], color="tab:green", label="Накопленная выручка"
+    )
+    ax2.set_ylabel("Накопленная выручка")
+
+    ax1.grid(True, linestyle="--", alpha=0.6)
+    ax1.legend(handles=[l1, l2])
+    ax1.set_title("Казань: динамика выручки", color="tab:green")
+    fig.tight_layout()
+
+    return fig
+
 
 matplotlib.use("Agg")
 
@@ -55,3 +84,10 @@ def test_plot_kazan_dual_axis(sample_df: pl.DataFrame) -> None:
         assert len(legend.get_texts()) == 2
     finally:
         plt.close(fig)
+
+
+if __name__ == "__main__":
+    df = sample_df.__wrapped__()
+    fig = plot_kazan_dual_axis(df)
+    fig.savefig("kazan_plot.png")
+    print("График сохранен")
