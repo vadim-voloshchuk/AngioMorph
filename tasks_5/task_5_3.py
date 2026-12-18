@@ -7,7 +7,14 @@ from polars.testing import assert_frame_equal
 
 
 def rolling_5d_ekb(df: pl.DataFrame) -> pl.DataFrame:
-    raise NotImplementedError
+    df = df.sort(["region", "date"])
+    df = df.with_columns(
+        roll5_sum=pl.col("revenue").rolling_sum(window_size=5, min_samples=1).over("region"),
+        roll5_median=pl.col("revenue").rolling_median(window_size=5, min_samples=1).over("region")
+    )
+    df = df.filter(pl.col("region") == "Екатеринбург")
+    return df.head(7)
+
 
 @pytest.fixture
 def sample_df() -> pl.DataFrame:
