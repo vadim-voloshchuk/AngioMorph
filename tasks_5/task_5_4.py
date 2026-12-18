@@ -8,7 +8,18 @@ import pytest
 
 
 def plot_kazan_dual_axis(df: pl.DataFrame) -> plt.Figure:
-    raise NotImplementedError
+    df = df.filter(pl.col("region") == "Казань")
+    df = df.sort("date")
+    df = df.with_columns(
+        roll7_mean=pl.col("revenue").rolling_mean(window_size=7, min_samples=1),
+        cum_rev=pl.col("revenue").cum_sum()
+    )
+    fig,ax1 = plt.subplots()
+    ax2 = ax1.twinx()
+    line1, = ax1.plot(df["date"], df["roll7_mean"], label="Скользящее среднее")
+    line2, = ax2.plot(df["date"], df["cum_rev"], label="Накопленная сумма")
+    ax1.legend(handles=[line1, line2], loc="upper right")
+    return fig
 
 matplotlib.use("Agg")
 

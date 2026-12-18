@@ -6,7 +6,11 @@ import pytest
 
 
 def top3_diff_from_mean(df: pl.DataFrame) -> pl.DataFrame:
-    raise NotImplementedError
+    df = df.with_columns(diff_from_mean = pl.col("revenue") - pl.col("revenue").mean().over("region"))
+    df = df.with_columns(rank=pl.col("revenue").rank(descending=True).over("region"))
+    df = df.filter(pl.col("rank") <= 3)
+    df = df.drop("rank")
+    return df
 
 @pytest.fixture
 def sample_df() -> pl.DataFrame:
