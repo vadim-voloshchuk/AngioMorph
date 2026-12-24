@@ -62,3 +62,15 @@
 !nine.html
 !nine_tables/
 !nine_tables/*.csv
+
+!GOAL.md
+!PLAN.md
+!TEN.md
+!TEN_METHODS.md
+!TEN_TIMING.md
+!TEN_CALIBRATION.md
+!run_ten.py
+!ten.html
+!ten_tables/
+!ten_tables/*.csv
+!src/inspect10_view.html

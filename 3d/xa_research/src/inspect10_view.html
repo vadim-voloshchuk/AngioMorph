@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:">
+<title>AngioMorph · Проверка точки в трёх ракурсах</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e5f0f7;background:#07121c;font:15px/1.53 system-ui,sans-serif}
+header,main{max-width:1600px;margin:auto;padding:0 clamp(14px,3vw,54px)}
+header,.line,.controls{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header{height:auto;min-height:64px;border-bottom:1px solid #264155;padding-block:12px}
+b.brand{font-size:21px;letter-spacing:-.7px}b i,a,.teal{font-style:normal;color:#74e9cf}
+a{text-decoration:none}a:hover{text-decoration:underline}h1{font-size:clamp(24px,3.8vw,42px);line-height:1.1;letter-spacing:-.035em;margin:19px 0 6px}
+p{margin:5px 0 12px;color:#b9ccdb}small,.sub,label{color:#a7bfce;font-size:13px}.tag{letter-spacing:.1em;text-transform:uppercase;font-size:12px;font-weight:650}
+.controls{justify-content:flex-start;background:#102433;border:1px solid #284353;padding:12px 15px;border-radius:12px;margin:17px 0;align-items:flex-end}
+label{display:flex;flex-direction:column;gap:5px;max-width:100%}button,select{background:#0b1926;border:1px solid #38586a;color:#e4f6fd;padding:8px 11px;font:inherit;border-radius:7px;cursor:pointer;min-height:39px;max-width:100%}select{font-size:15px}button:hover,select:hover{border-color:#72e6d3}
+:focus-visible{outline:2px solid #ffcc80;outline-offset:3px}
+#node{width:274px}#pair{min-width:145px}.panes{display:grid;grid-template-columns:1.18fr 1fr;gap:14px}
+.box{border:1px solid #274257;background:#0d1f2c;border-radius:13px;padding:12px;min-width:0}
+h2,h3{margin:0;font-size:17px;font-weight:640}h3{font-size:15px}
+canvas{display:block;width:100%;border-radius:8px;background:#030a10;cursor:crosshair;outline-offset:3px}
+#cloud{touch-action:none;cursor:grab;height:clamp(370px,42vw,670px);background:radial-gradient(ellipse at center,#102636,#020911);margin:10px 0}
+#cloud:active{cursor:grabbing}.maps{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.maps .box{padding:9px}.maps canvas{aspect-ratio:1;margin:7px auto}.held{border-color:#a47b42}.warm{color:#ffc584}
+.fact{color:#d8e8f4;font-size:14px;margin:5px 0 0}.bar{height:8px;border-radius:5px;background:linear-gradient(to right,#64e3d1,#74afff,#ff986f);margin:4px 0}
+.note{padding:17px;border-radius:12px;background:#102732;color:#cadae5;margin:14px 0;min-height:58px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.stats span{font-size:12px;color:#a6c1d3}.stats strong{display:block;font-size:clamp(16px,1.8vw,25px);font-weight:550;font-variant-numeric:tabular-nums}
+#zoom{width:112px;accent-color:#7ce6d2}details{margin:12px 0 32px;padding:14px 0;border-top:1px solid #264155}summary{cursor:pointer;color:#79e7d4}details p{max-width:97ch;margin-top:10px}
+@media(max-width:1020px){.panes{grid-template-columns:1fr}#cloud{height:450px}}
+@media(max-width:570px){.maps{grid-template-columns:1fr}.controls label,.controls select,#node{width:100%}#cloud{height:340px}.line{gap:7px}.stats strong{font-size:24px}}
+</style></head>
+<body><header><b class="brand">Angio<i>Morph</i> &nbsp; / &nbsp; XA</b><div class="line"><a href="AngioMorph.html">Обзор</a><a href="ten.html">Эксперименты</a><a href="detail8_4d.html">3D и 4D ↗</a></div></header>
+<main><h1>Где проходит ветвь</h1>
+<p>Выберите точку в облаке или на проекции. Белое перекрестие отметит её во всех ракурсах. Чтобы повернуть дерево, потяните мышью.</p>
+<div class="controls"><label>Входная пара<select id="pair"></select></label>
+<label>Цвет точек<select id="color"><option>Размах глубины</option><option>Оценка сети</option><option>Расхождение двух сетей</option><option>Совпадение с контролем</option></select></label>
+<label>Гипотеза развилки<select id="node"></select></label>
+<label>Слои на проекциях<select id="layer"><option>Наложение</option><option>Разметка</option><option>Модель</option><option>Расхождения</option></select></label>
+<button id="reset">Сбросить вид</button></div>
+<div class="panes"><div class="box">
+<div class="line"><h2>Пространственная модель</h2><span class="sub">7 000 точек · статика · повтор 37</span></div>
+<canvas id="cloud" width="920" height="800" tabindex="0" aria-label="Облако. Стрелки вращают, плюс и минус меняют масштаб."></canvas>
+<div class="line"><div class="line"><button id="front">Спереди</button><button id="side">Сбоку</button><input id="zoom" aria-label="Масштаб" type="range" min="0.6" max="4" value="1" step="0.05"></div><small id="span"></small></div>
+<div class="bar" id="bar"></div><div class="line sub" id="legend"></div>
+</div>
+<div class="maps" id="maps"></div></div>
+<div id="detail" class="note" role="status"></div>
+<div class="line sub"><span><span class="teal">● Разметка</span> &nbsp; <span style="color:#ff9974">● Модель</span> &nbsp; <span style="color:#eff7ff">● Совпадение</span> &nbsp; <span class="warm">┈ Гипотеза рукавов</span></span><span id="status"></span></div>
+<details open><summary>Как интерпретировать цвет и линии</summary>
+<p>Два входных силуэта определяют область, в которой может располагаться сосуд. Для каждого пикселя входов измерен размах глубины по оптической оси внутри главной компоненты этой области. Цвет показывает больший из двух размахов. Даже большой размах не доказывает ошибку в данной точке. Единицы u относятся к расчётной модели.</p>
+<p>Сети обучены на искусственных деревьях. Оценка показывает предпочтение модели при отборе вокселей. Её нельзя интерпретировать как вероятность наличия сосуда в данной точке. В режиме «Совпадение с контролем» показано попадание центра точки в разметку одного исключённого кадра по округлению до пикселя.</p>
+<p>Линии длиной 5 u показывают три предполагаемых направления, восстановленных по паре входов. Их поддержка в облаке отражает повторяемость выборки. Независимого подтверждения топологии нет. Щелчок по проекции выбирает ближайшую точку изображения, при наложении нескольких ветвей глубина неоднозначна.</p>
+<p>Здесь показаны бинарные маски. На контрольном ракурсе выбран ближайший к медиане времени кадр среди ручных масок площадью от 75 % максимальной. Номер кадра отсчитывается с нуля. Для общего вывода используются все 457 кадров. Модели исследовательские, для диагностики не предназначены.</p></details></main>
+<script>
+'use strict';
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), cloud=$('cloud'), ctx=cloud.getContext('2d');
+const decode=s=>new Float32Array(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer);
+const fmt=(x,n=2)=>Number(x).toFixed(n).replace('.',',');
+const opt=(s,x)=>s.add(new Option(x));
+let s,X,D,W,views=[],pos=[],pick=-1,node=-1,yaw=0,pitch=0,center,R,ready=false,serial=0,hit=[],focal;
+function project(p,x){
+ let t=i=>p[i]*x[0]+p[i+1]*x[1]+p[i+2]*x[2]+p[i+3];
+ return [t(0)/t(8)+.5,t(4)/t(8)+.5]
+}
+function xyz(i){return X.subarray(i*3,i*3+3)}
+function at(v,p){let [x,y]=p.map(Math.floor);return x<0||y<0||x>=v.n||y>=v.n?-1:y*v.n+x}
+async function pixels(raw,n){
+ const im=new Image();im.src=['data:','image/png;','base','64',',',raw].join('');await im.decode();
+ if(im.width!==n||im.height!==n)throw Error('Размер маски');
+ let c=document.createElement('canvas');c.width=c.height=n;let g=c.getContext('2d');g.drawImage(im,0,0);
+ const a=g.getImageData(0,0,n,n).data;return Uint8Array.from({length:n*n},(_,i)=>a[i*4]>0)
+}
+function layers(v){
+ let c=v.canvas,g=c.getContext('2d'),n=v.n,t=$('layer').selectedIndex;
+ let im=g.createImageData(n,n),d=im.data;
+ const pal=[[3,10,16],[47,200,176],[253,135,94],[234,247,254]];
+ for(let i=0;i<n*n;i++){
+  let b=v.m[i]+2*v.r[i];if(t===1)b&=1;if(t===2)b&=2;if(t===3&&b===3)b=0;
+  let a=pal[b];d[4*i]=a[0];d[4*i+1]=a[1];d[4*i+2]=a[2];d[4*i+3]=255
+ }
+ v.base=im;
+}
+const drawKey=(g,tr,u)=>{
+ if(node<0&&pick<0)return;
+ let a=node>=0?s.nodes[node]:null;
+ let [x,y]=tr(a?a.xyz:xyz(pick));g.save();
+ g.lineCap='round';g.lineJoin='round';
+ if(a){g.beginPath();for(let z of a.arms){g.moveTo(x,y);g.lineTo(...tr(z))}
+  g.lineWidth=u*4;g.strokeStyle='#000';g.stroke();g.lineWidth=u*2;g.strokeStyle='#ffc45b';g.setLineDash([u*4,u*2]);g.stroke();g.setLineDash([])}
+ g.beginPath();g.arc(x,y,7*u,0,2*Math.PI);
+ for(let [i,j] of [[0,1],[0,-1],[1,0],[-1,0]]){g.moveTo(x+i*10*u,y+j*10*u);g.lineTo(x+i*17*u,y+j*17*u)}
+ g.strokeStyle='#000';g.lineWidth=u*4;g.stroke();g.strokeStyle='#fff';g.lineWidth=u*1.6;g.stroke();g.restore()
+};
+const palette=Array.from({length:256},(_,i)=>{
+ const a=[100,227,209],b=[116,175,255],c=[255,152,111],t=i/255*2;
+ return 'rgb('+a.map((v,j)=>Math.round(t<=1?v*(1-t)+b[j]*t:b[j]*(2-t)+c[j]*(t-1))).join(',')+')'
+});
+function value(i,mode){
+ if(mode===0)return D[i]/120;
+ if(mode===1)return (W[2*i]+W[2*i+1])/.4;
+ if(mode===2)return Math.abs(W[2*i]-W[2*i+1])/.05;
+ return hit[i]?0:1
+}
+function rotate(){
+ if(!ready)return;
+ let w=Math.max(300,Math.round(cloud.clientWidth*1.6)),h=Math.max(300,Math.round(cloud.clientHeight*1.6));
+ if(cloud.width!==w||cloud.height!==h){cloud.width=w;cloud.height=h}
+ let c=Math.cos(yaw),a=Math.sin(yaw),b=Math.cos(pitch),d=Math.sin(pitch);
+ let k=.47*Math.min(w,h)/R*Number($('zoom').value);
+ const tr=q=>{
+  let x=q[0]-focal[0],y=q[1]-focal[1],z=q[2]-focal[2],r=z*c-x*a;
+  return [w/2+k*(x*c+z*a),h/2+k*(b*y-d*r),r*b+y*d]
+ };
+ ctx.clearRect(0,0,w,h);
+ let mode=$('color').selectedIndex;
+ pos=Array.from({length:7000},(_,i)=>[...tr(xyz(i)),i]).sort((a,b)=>a[2]-b[2]);
+ const size=Math.max(2.4,Math.min(7,k*.76));
+ for(let [x,y,z,i] of pos){
+  let j=Math.min(255,Math.round(value(i,mode)*255));ctx.fillStyle=palette[j];
+  ctx.globalAlpha=Math.max(.24,Math.min(1,.73+z/R*.36));
+  ctx.fillRect(x-size/2,y-size/2,size,size)
+ }
+ ctx.globalAlpha=1;drawKey(ctx,tr,1.6)
+}
+function refresh(){
+ if(!ready)return;
+ let mode=$('color').selectedIndex;
+ let labels=[['0 u','60 u','≥ 120 u'],['0','0,10','≥ 0,20'],['0','0,025','≥ 0,05'],['В разметке','Вне разметки']][mode];
+ $('legend').replaceChildren(...labels.map(x=>{let b=document.createElement('span');b.textContent=x;return b}));
+ $('bar').style.background=mode===3?'linear-gradient(to right,#64e3d1 50%,#ff986f 50%)':'';
+ $('span').textContent=$('color').value;
+ let a=node>=0?s.nodes[node]:null;
+ for(let v of views){
+  let g=v.canvas.getContext('2d');g.putImageData(v.base,0,0);
+  drawKey(g,x=>project(v.P,x),v.n/420);
+  let loc=a||pick>=0?at(v,project(v.P,a?a.xyz:xyz(pick))):null;
+  v.info.textContent=loc===null?'Нажмите на проекцию':loc<0?'За границей детектора':v.m[loc]?'Центр в разметке':'Центр вне разметки'
+ }
+ let explain='Выберите точку или гипотезу развилки, чтобы проверить положение на входах и в контрольном ракурсе.';
+ if(a)explain='Развилка № '+(node+1)+' · '+(a.thin?'тонкий рукав в обоих входах':'без парного признака тонкого рукава')+' · '+(a.support?'в облаке видны все три направления':'поддержаны не все направления')+'. Расстояние между лучами '+fmt(a.gap)+' u. Наибольшее отклонение на входах '+fmt(a.err)+' px при ширине 512. Гипотеза не подтверждена.';
+ if(pick>=0)explain='Точка № '+(pick+1)+' · размах глубины '+fmt(D[pick],1)+' u · оценка сети '+fmt((W[pick*2]+W[pick*2+1])/2,3)+' · расхождение '+fmt(Math.abs(W[pick*2]-W[pick*2+1]),3)+'.';
+ $('detail').textContent=explain;rotate()
+}
+function choose(x,y,source){
+ if(!ready)return;
+ let id=-1,dist=Infinity;
+ for(let [a,b,z,i] of pos){
+  let [u,v]=source?project(source.P,xyz(i)):[a,b],d=(x-u)**2+(y-v)**2;
+  if(d<=dist){dist=d;id=i}
+ }
+ pick=id;node=-1;$('node').selectedIndex=0;
+ if(source&&Number($('zoom').value)>1)focal=xyz(pick);
+ refresh()
+}
+function coords(e,c){
+ let r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]
+}
+function focus(){
+ yaw=0;pitch=0;focal=center;$('zoom').value='1';rotate()
+}
+async function change(){
+ ready=false;let run=++serial;
+ $('status').textContent='Подготовка проекций…';$('maps').replaceChildren();
+ s=data[$('pair').selectedIndex];node=pick=-1;X=decode(s.xyz);D=decode(s.depth);W=decode(s.score);
+ $('node').replaceChildren();opt($('node'),'Без гипотезы');
+ s.nodes.forEach((v,i)=>opt($('node'),'№ '+(i+1)+(v.thin?' · тонкий':'')+(v.support?' · 3 направления':' · частично')));
+ center=[0,1,2].map(j=>{let lo=1e6,hi=-1e6;for(let i=j;i<X.length;i+=3){lo=Math.min(lo,X[i]);hi=Math.max(hi,X[i])}return (lo+hi)/2});
+ R=Math.max(...Array.from({length:7000},(_,i)=>Math.hypot(...xyz(i).map((u,j)=>u-center[j]))));
+ let next=await Promise.all(s.views.map(async v=>{
+  let [m,r]=await Promise.all([pixels(v.mask,v.n),pixels(v.render,v.n)]);
+  return {...v,m,r}
+ }));
+ if(run!==serial)return;
+ views=next;
+ for(let v of views){
+  let box=document.createElement('div');box.className='box'+(v.held?' held':'');
+  let title=document.createElement('h3');title.textContent=(v.held?'Контроль ':'Вход ')+v.name+' · Dice '+fmt(v.dice,3);
+  if(v.held)title.className='warm';
+  let note=document.createElement('small');note.textContent='Кадр '+v.frame+' · '+v.n+' × '+v.n;
+  v.info=document.createElement('div');v.info.className='sub';
+  let c=v.canvas=document.createElement('canvas');c.width=c.height=v.n;
+  c.setAttribute('aria-label',title.textContent);c.onclick=e=>choose(...coords(e,c),v);
+  box.append(title,note,c,v.info);$('maps').append(box);layers(v)
+ }
+ let q=views.find(v=>v.held);$('color').options[3].disabled=!q;
+ if(!q&&$('color').selectedIndex===3)$('color').selectedIndex=0;
+ hit=q?Array.from({length:7000},(_,i)=>q.m[at(q,project(q.P,xyz(i)))]||0):[];
+ let sorted=[...D].sort((a,b)=>a-b),stats=document.createElement('div');stats.className='box';
+ stats.innerHTML='<div class="tag teal">Неопределённость</div><div class="stats"><div><span>Медиана</span><strong>'+fmt((sorted[3499]+sorted[3500])/2,1)+' u</strong></div><div><span>90-й процентиль</span><strong>'+fmt(sorted[6299]*.9+sorted[6300]*.1,1)+' u</strong></div></div><div class="fact">'+s.nodes.length+' гипотез развилок. С тонким рукавом в обоих входах — '+s.nodes.filter(v=>v.thin).length+'.</div><p class="sub">'+(q?'Контрольный ракурс не использован при построении этой пары.':'Третьего ракурса нет. Доступно только сравнение с двумя входами.')+'</p>';
+ $('maps').append(stats);$('status').textContent='Локально · '+views.length+' ракурса · 16 пар';ready=true;focus();refresh()
+}
+let drag=null;
+cloud.onpointerdown=e=>{cloud.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,yaw,pitch]};
+cloud.onpointermove=e=>{if(!drag)return;yaw=drag[2]+(e.clientX-drag[0])*.009;pitch=drag[3]-(e.clientY-drag[1])*.009;rotate()};
+cloud.onpointerup=e=>{if(drag&&Math.hypot(e.clientX-drag[0],e.clientY-drag[1])<4)choose(...coords(e,cloud),null);drag=null};
+cloud.onpointercancel=()=>drag=null;
+cloud.onwheel=e=>{e.preventDefault();$('zoom').value=Number($('zoom').value)*Math.exp(-e.deltaY*.001);rotate()};
+cloud.onkeydown=e=>{
+ let v={'ArrowLeft':[-1,0,0],'ArrowRight':[1,0,0],'ArrowUp':[0,1,0],'ArrowDown':[0,-1,0],'+':[0,0,1],'-':[0,0,-1]}[e.key];if(!v)return;
+ e.preventDefault();yaw+=.12*v[0];pitch+=.12*v[1];$('zoom').value=Number($('zoom').value)+.15*v[2];rotate()
+};
+$('zoom').oninput=rotate;$('front').onclick=()=>{yaw=pitch=0;rotate()};$('side').onclick=()=>{yaw=Math.PI/2;pitch=0;rotate()};
+$('reset').onclick=()=>{node=pick=-1;$('node').selectedIndex=0;focus();refresh()};
+$('color').onchange=refresh;
+$('layer').onchange=()=>{views.forEach(layers);refresh()};
+$('node').onchange=()=>{node=$('node').selectedIndex-1;pick=-1;focal=node<0?center:s.nodes[node].xyz;if(node<0)$('zoom').value=1;refresh()};
+data.forEach((v,i)=>opt($('pair'),String(i+1).padStart(2,'0')+' · '+v.key));
+$('pair').onchange=change;window.addEventListener('resize',rotate);change()
+</script></body></html>

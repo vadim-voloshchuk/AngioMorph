@@ -1,0 +1,10 @@
+subset,method,primary,passed,improved,required,worst_delta,joint_seeds,joint_studies
+all457,depth_only,1,0,8,16,-0.001365648584894543,0,0
+all457,combined,1,0,1,16,-0.00929746434337697,0,0
+all457,combined_shuffle,1,0,6,16,-0.007708997499216286,0,0
+selected173,depth_only,0,0,10,16,-0.0014535826922671246,0,0
+selected173,combined,0,0,5,16,-0.008116907853217236,0,0
+selected173,combined_shuffle,0,0,4,16,-0.00804678347433688,0,0
+other284,depth_only,0,0,6,16,-0.001731109744531049,0,0
+other284,combined,0,0,3,16,-0.010431132127361662,0,0
+other284,combined_shuffle,0,0,7,16,-0.010362781887467771,0,0
