@@ -25,3 +25,14 @@
 !five.html
 !five_tables/
 !five_tables/*.csv
+
+!SIX.md
+!SIX_METHODS.md
+!SIX_RULES.md
+!run_six.py
+!six.html
+!src/six_view.html
+!src/six_tree.js
+!six_tables/
+!six_tables/*.csv
+!six_tables/*.md

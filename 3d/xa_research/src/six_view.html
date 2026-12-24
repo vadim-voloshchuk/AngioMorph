@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; style-src 'unsafe-inline'; img-src data: 'self' file:">
+<title>AngioMorph • Атлас XA</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#16333f;background:#eef3f4;font:15px/1.53 "Segoe UI",sans-serif}html{scroll-behavior:smooth}
+header{background:#0b212d;color:#eef8fc}header>div,main{max-width:1530px;padding:20px clamp(14px,4vw,60px);margin:auto}header>div,.row,.tools,.links,.tabs,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header>div,.row{justify-content:space-between}header b{font-size:21px;letter-spacing:-.7px}b i{font-style:normal;color:#54d7c2}
+a{color:#03675d;text-decoration:underline;text-underline-offset:3px}nav a{color:#e2eff1;font-size:14px;text-decoration:none;padding:3px 4px}main{padding-bottom:70px}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(28px,3vw,44px);line-height:1.13;letter-spacing:-.03em}h2{font-size:clamp(21px,2.1vw,30px);line-height:1.16;letter-spacing:-.025em}h3{margin:22px 0 10px;font-size:17px}
+p{max-width:1040px}.meta{font-weight:700;letter-spacing:1.35px;font-size:11px;text-transform:uppercase;color:#217268;margin:10px 0}.hint{color:#526b75;font-size:13px}
+button,select{font:inherit;border:1px solid #bbcdd3;padding:7px 12px;background:white;color:#16333f;border-radius:8px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:#008b7b}button.on,#play{background:#05635d;color:white;border-color:#05635d}label{max-width:100%;font-size:13px}select{font-size:14px}
+.tools{margin:18px 0 14px}.stage{display:grid;grid-template-columns: minmax(0,1fr) clamp(225px,25%,338px);gap:10px}
+.space{background:radial-gradient(ellipse at 50% 35%,#143543,#071923 82%);border-radius:16px;position:relative;overflow:hidden;min-height:425px}
+#mesh,#graph{touch-action:none;width:100%;height:100%;position:absolute;inset:0;cursor:grab}#mesh:active,#graph:active{cursor:grabbing}
+.tag{position:absolute;background:#03131bc9;color:#dbf0f3;border-radius:6px;left:13px;top:13px;padding:6px 10px;font-size:12px;pointer-events:none}
+#scale{bottom:14px;left:14px;top:auto}#scale span{display:inline-block;width:90px;height:7px;border-radius:5px;margin:0 6px;background:linear-gradient(to right,#c85e6c,#ffc864,#2ad7bf)}
+aside{display:grid;gap:10px}figure{position:relative;background:#0f1922;margin:0;border-radius:14px;overflow:hidden}figure img{display:block;width:100%;aspect-ratio:1/1}
+.track{display:flex;align-items:center;flex-wrap:wrap;gap:15px;margin:12px 0}.track input{min-width:100px;flex:1;accent-color:#00756b}#play{min-width:84px}
+.links a{font-size:14px}.tools button,.track button{font-size:14px}.status{border-left:4px solid #147c6c;padding:12px 16px;background:#dcefeb;margin:18px 0}
+#phaseLabel{font-variant-numeric:tabular-nums;min-width:94px}.section{border-top:1px solid #bfd4d8;padding-top:24px;margin-top:30px}
+.split{display:grid;grid-template-columns: minmax(0,1.5fr) minmax(235px,1fr);align-items:stretch;gap:14px;margin:12px 0}.box,article{background:white;border:1px solid #d5e0e3;padding:clamp(14px,2vw,27px);border-radius:14px;min-width:0}
+#graphbox{min-height:360px}.box strong{font-size:22px}#chart{width:100%;height:335px;display:block}.keys{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;margin:8px 0}
+.keys b{display:inline-flex;font-weight:500;align-items:center;gap:6px}.keys b:before{content:'';display:inline-block;border-radius:10px;width:10px;height:10px;background:var(--c)}
+.tabs{gap:7px;margin:14px 0}.tabs button{font-size:14px}
+.table{max-width:100%;overflow:auto;margin:8px 0 18px;border:1px solid #dbe8eb;border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px 12px;border-bottom:1px solid #e4eced}
+th{background:#e8f1f3;color:#153945}th:first-child,td:first-child{position:sticky;left:0;text-align:left;background:#f4f8fa}tr:hover td{background:#e2f5ef}article p{max-width:970px}code{overflow-wrap:anywhere}#notice{right:12px;left:auto;max-width:50%}
+@media(max-width:800px){.stage,.split{grid-template-columns:100%}.space{min-height:365px}aside{grid-template-columns:1fr 1fr}.tag{font-size:11px;top:6px;left:6px}#scale span{width:51px}.track{gap:8px}.tools{gap:6px}.links{gap:8px}#graphbox{min-height:300px}nav{gap:6px}button,select{padding:7px 8px}}
+@media print{header,.tools,.stage,.track,.tabs,#graphbox{display:none}article[hidden]{display:block}article{break-before:page}body{background:white}}
+</style></head>
+<body><header><div><b>Angio<i>Morph</i> &nbsp; / &nbsp; XA</b><nav><a href="#main">Поверхность</a><a href="#trees">Связи</a><a href="#contrast">Контраст</a><a href="#results">Сравнение</a><a href="five.html">Пять методов</a></nav></div></header>
+<main id="main"><div class="meta">06 исследований · 16 пар ракурсов · 12 фаз</div>
+<h1>Движение и форма сосудов</h1>
+<p>Выберите пару ракурсов и вращайте поверхность. Цвет показывает, в скольких фазах её участок одновременно согласуется с двумя входными масками. Это исследовательская модель. Размеры в миллиметрах и анатомические названия не подтверждены.</p>
+<div class="tools"><label>Пара <select id="pairs"></select></label>
+<label>Движение <select id="mode"><option value="0">Неподвижная опора</option><option value="1">Только перенос центра</option><option value="2">Полное поле</option><option value="3">Относительно центра</option></select></label>
+<label>Цвет <select id="color"><option value="0">Согласие входов</option><option value="1">Величина движения</option><option value="2">Форма</option></select></label>
+<button id="reset">Исходный вид</button><button id="rotate">Автоповорот</button></div>
+<div class="stage"><div class="space"><canvas id="mesh" aria-label="Интерактивная 3D-модель"></canvas>
+<div class="tag" id="stats">Загрузка</div><div class="tag" id="notice"></div>
+<div id="scale" class="tag">Совпавшие фазы &nbsp; 0 <span></span> 12</div></div>
+<aside><figure><img id="image0" alt="Проекция на первый вход"><div class="tag" id="cap0"></div></figure>
+<figure><img id="image1" alt="Проекция на второй вход"><div class="tag" id="cap1"></div></figure></aside></div>
+<div class="track"><button id="play">Пуск</button><span id="phaseLabel">Опора</span><input id="phase" type="range" min="0" max="119" value="0" aria-label="Фаза"><div class="links"><a id="glb" download>GLB · 12 фаз</a><a id="ply" download>PLY</a><a id="npz" download>Поля</a><a id="camera" download>Камеры</a></div></div>
+<div class="keys">Две фиксированные проекции исходной поверхности <b style="--c:#36cfb6">Совпало</b><b style="--c:#ff893c">Лишнее</b><b style="--c:#d072dc">Пропущено</b></div>
+<p class="hint">Поворот мышью или пальцем, масштаб колесом. Рядом приведены исходные проекции неподвижной сетки после экспорта. Условные единицы u. Период анимации выбран для просмотра. При построении использована крупнейшая компонента пересечения двух конусов. Наложения могут давать ложные объёмы. Согласие с маской проверено в пределах двух пикселей на сетке 176 × 176, оно не является вероятностью правильной анатомии.</p>
+<section class="section" id="trees"><div class="meta">Проверка соединений · отдельный граф исследования</div><h2>Где ветви действительно сходятся</h2>
+<p>Граф рассчитан отдельно в собственной системе камер. Яркие метки показывают наиболее повторяемые стыки в исходных ракурсах. Состыковка с родительской ветвью требует независимой проверки. Выберите строку из списка или ближайшую линию на рисунке.</p>
+<div class="tools"><label>Набор <select id="tree"><option value="connected">Связная гипотеза</option><option value="all">Все ракурсы</option><option value="pair">Парная модель</option></select></label><label>Путь <select id="path"></select></label><button id="finding">Следующий повторяемый стык</button></div>
+<div class="split"><div class="space" id="graphbox"><canvas id="graph"></canvas><div class="tag" id="gtag"></div></div><div id="facts" class="box"></div></div>
+<div class="keys"><b style="--c:#ffcf74">Выбор</b><b style="--c:#72cec2">Неопределённый</b><b style="--c:#9c7381">Отклонённый</b><b style="--c:#43e4ff">Устойчивый при переносе</b></div></section>
+<section class="section" id="contrast"><div class="meta">Две развилки с достаточным окном наблюдений</div><h2>Время заполнения и контраст</h2>
+<p>Участки с пропущенными при оценке наблюдениями выделены серым. Значения за их пределами служат контекстом. Относительное затемнение зависит и от движения сосуда. На этих данных нельзя однозначно определить скорость кровотока и долю расхода в ветви.</p>
+<div class="tools"><select id="curve" aria-label="Развилка и ветвь"></select></div>
+<div class="box"><canvas id="chart" aria-label="Наблюдения и прогнозы"></canvas>
+<div class="keys"><b style="--c:#0d3244">Наблюдение</b><b style="--c:#007970">С движением</b><b style="--c:#d67817">Перенос</b><b style="--c:#ba5680">Обратный ход</b></div>
+<div class="hint" id="curveNote"></div></div></section>
+<!--RESULTS-->
+<div class="links section"><a href="SIX.md">Отчёт</a><a href="SIX_RULES.md">Правила проверки</a><a href="out/six/sheet.png">Обзор поверхностей</a><a href="out/six/ontology/README.md">Анатомический контроль</a><a href="out/six/bolus/README.md">Физика</a><a href="out/six/calibration/README.md">Камеры</a></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function tabs(){
+ let all=[...document.querySelectorAll('article')];
+ all.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v.dataset.tab;
+ b.onclick=()=>all.forEach((x,j)=>{x.hidden=j!==i;$('tabs').children[j].classList.toggle('on',j===i)});
+ $('tabs').appendChild(b)});if(all.length)$('tabs').children[0].click()
+}
+tabs()
+/*LOCAL*/
+let model=null,playing=false,spinning=false,curves=[],treeIndex=[],pick=0,localTree=null,shape=null,done=false;
+const canvas=$('mesh'),gl=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true}),ctx=gl?null:canvas.getContext('2d')
+let yaw=-.35,pitch=.17,zoom=1,axisYaw=-.32,axisTilt=.18,gzoom=1,last=0;
+function decode(s,T){const bytes=Uint8Array.from(atob(s),x=>x.charCodeAt(0));return new T(bytes.buffer)}
+function dims(c){let d=Math.min(2,devicePixelRatio),w=Math.ceil(c.clientWidth*d),h=Math.ceil(c.clientHeight*d);
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}return [w,h,d]}
+function setup(){
+ let program=gl.createProgram()
+ function attach(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s)}
+ attach(gl.VERTEX_SHADER,'#version 300 es\n'+
+ 'precision highp float; layout(location=0) in vec3 pos;layout(location=1) in vec3 norm;layout(location=2) in float hit;layout(location=3) in vec3 d1;layout(location=4) in vec3 d2;'+
+ 'uniform vec3 ctr,drift,sc;uniform vec2 rot;uniform float blend,local;uniform int col;out vec3 N,C;out float depth;'+
+ 'vec3 turn(vec3 v){float a=cos(rot.x),b=sin(rot.x),c=cos(rot.y),d=sin(rot.y);float z=-b*v.x+a*v.z;return vec3(a*v.x+b*v.z,c*v.y-d*z,d*v.y+c*z);}'+
+ 'void main(){vec3 dx=drift+mix(d1,d2,blend)*local;vec3 p=turn(pos-ctr+dx);gl_Position=vec4(p*sc,1.);N=turn(norm);depth=.5-.5*gl_Position.z;'+
+ 'float q=col==0?hit/12.:1.-min(length(dx)/12.,1.);C=col==2?vec3(.39,.84,.83):mix(mix(vec3(.84,.34,.41),vec3(1.,.79,.39),min(q*2.,1.)),vec3(.16,.86,.73),max(0.,2.*q-1.));}')
+ attach(gl.FRAGMENT_SHADER,'#version 300 es\nprecision highp float;in vec3 N,C;in float depth;out vec4 outColor;void main(){vec3 n=normalize(N);if(n.z<0.)n=-n;vec3 light=normalize(vec3(-.43,.67,.67));float lum=.28+.64*max(0.,dot(n,light))+.20*max(0.,dot(n,vec3(.86,-.33,.35)));float spec=pow(max(0.,dot(n,normalize(vec3(-.32,.37,1.)))),27.);float rim=pow(1.-n.z,2.7);outColor=vec4(C*lum*(.63+.56*depth)+.22*spec+.10*rim,1.);}')
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program))
+ gl.useProgram(program);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0)
+ let loc={};for(const k of ['ctr','sc','drift','rot','blend','local','col'])loc[k]=gl.getUniformLocation(program,k)
+ return loc
+}
+const loc=gl?setup():null
+function bind(i,a,n){
+ const b=gl.createBuffer();model.buffers.push(b);gl.bindBuffer(gl.ARRAY_BUFFER,b)
+ gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,0,0);return b
+}
+function viewState(v){
+ let min=[1e6,1e6,1e6],max=[-1e6,-1e6,-1e6];
+ for(let i=0;i<v.length;i++){min[i%3]=Math.min(min[i%3],v[i]);max[i%3]=Math.max(max[i%3],v[i])}
+ const center=max.map((x,j)=>(x+min[j])*.5)
+ let radius=0;for(let i=0;i<v.length;i+=3)radius=Math.max(radius,Math.hypot(v[i]-center[0],v[i+1]-center[1],v[i+2]-center[2]))
+ return {center,radius:Math.max(radius,1)}
+}
+function normals(v,f){
+ let r=new Float32Array(v.length);
+ for(let i=0;i<f.length;i+=3){let a=f[i]*3,b=f[i+1]*3,c=f[i+2]*3,dx=v[b]-v[a],dy=v[b+1]-v[a+1],dz=v[b+2]-v[a+2],x=v[c]-v[a],y=v[c+1]-v[a+1],z=v[c+2]-v[a+2]
+ for(let j of [a,b,c]){r[j]+=dy*z-dz*y;r[j+1]+=dz*x-dx*z;r[j+2]+=dx*y-dy*x}}
+ for(let i=0;i<v.length;i+=3){let n=Math.hypot(r[i],r[i+1],r[i+2])||1;r[i]/=n;r[i+1]/=n;r[i+2]/=n}return r
+}
+function projection(yaw,pitch,v,L,w,h){let a=Math.cos(yaw),b=Math.sin(yaw),c=Math.cos(pitch),d=Math.sin(pitch)
+ return (x,y,z)=>{x-=v.center[0];y-=v.center[1];z-=v.center[2];let r=-x*b+z*a;return [w/2+L*(a*x+b*z),h/2-L*(c*y-d*r),d*y+c*r]}}
+function draw(){
+ if(!model)return
+ const m=model,[w,h,r]=dims(canvas),L=Math.min(w,h)*.47/m.radius*zoom
+ const mode=+$('mode').value,t=+$('phase').value/10,i=Math.floor(t),j=(i+1)%12,s=t-i
+ const k=mode>1?1:0,bulk=mode===1?1:mode===3?-1:0
+ const drift=m.means[i].map((v,n)=>((1-s)*v+s*m.means[j][n])*bulk)
+ if(gl){
+  gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
+  gl.uniform3fv(loc.ctr,m.center);gl.uniform3fv(loc.drift,drift);gl.uniform2f(loc.rot,yaw,pitch);gl.uniform3f(loc.sc,2*L/w,2*L/h,-.7/m.radius)
+  gl.uniform1f(loc.blend,s);gl.uniform1f(loc.local,k);gl.uniform1i(loc.col,+$('color').value)
+  for(let n=0;n<2;n++){gl.bindBuffer(gl.ARRAY_BUFFER,m.states[n?j:i]);gl.vertexAttribPointer(3+n,3,gl.FLOAT,false,0,0)}
+  gl.drawElements(gl.TRIANGLES,m.f.length,gl.UNSIGNED_INT,0)
+ }else{
+  const P=projection(yaw,pitch,m,L,w,h);ctx.clearRect(0,0,w,h)
+  const step=Math.max(1,Math.floor(m.n/45000)),a=m.disp[i],b=m.disp[j]
+  for(let q=0;q<m.n;q+=step){
+   let p=q*3,v=P(...[0,1,2].map(n=>m.v[p+n]+drift[n]+k*((1-s)*a[p+n]+s*b[p+n])))
+   let u=+$('color').value===0?m.sup[q]:+$('color').value===2?12:12-Math.min(12,Math.hypot(...[0,1,2].map(n=>drift[n]+k*((1-s)*a[p+n]+s*b[p+n]))))
+   ctx.fillStyle=u<4?'#d85c71':u<8?'#efbd6a':'#48d7c1';ctx.fillRect(v[0],v[1],2*r,2*r)
+  }
+ }
+ $('phaseLabel').textContent=mode?'Фаза '+(i+1)+' / 12':'Опора'
+}
+function stop(){playing=false;$('play').textContent='Пуск'}
+function reset(){yaw=-.35;pitch=.17;zoom=1;draw()}
+function tick(time){
+ if(playing||spinning){if(time-last>(gl?38:80)){
+   if(playing)$('phase').value=(+$('phase').value+(gl?2:4))%120
+   if(spinning)yaw+=.012
+   last=time;draw()
+ }}
+ requestAnimationFrame(tick)
+}
+function showSurface(data){
+ if(data.key!==$('pairs').value)return
+ let v=decode(data.v,Float32Array),f=decode(data.f,Uint32Array),sup=decode(data.sup,Uint8Array),d=decode(data.d,Int16Array)
+ let s=viewState(v),m=model={...s,v,f,sup,n:data.n,buffers:[],states:[],disp:[],means:[]}
+ if(gl){
+  bind(0,v,3);bind(1,normals(v,f),3);bind(2,Float32Array.from(sup),1)
+  let index=gl.createBuffer();m.buffers.push(index);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,f,gl.STATIC_DRAW)
+ }
+ for(let i=0;i<12;i++){
+  const dx=Float32Array.from(d.subarray(i*v.length,(i+1)*v.length),x=>x*.01),mean=[0,0,0]
+  for(let j=0;j<v.length;j++)mean[j%3]+=dx[j]/m.n
+  m.means.push(mean)
+  if(gl)m.states.push(bind(3+i%2,dx,3));else m.disp.push(dx)
+ }
+ for(let i=0;i<2;i++){$('image'+i).src='data:image/png;base64,'+data.images[i];$('cap'+i).textContent=data.key.split('_')[1][i]+' · Dice '+data.input_dice[i].toFixed(3).replace('.',',')}
+ $('stats').textContent=(gl?'Сетка · ':'Точки · ')+m.n.toLocaleString('ru')+' вершин'
+ $('notice').textContent=data.a<1?'Амплитуда × '+data.a:'12 фаз'
+ let prefix='out/six/surfaces/'+data.key+'/'
+ for(let [k,path] of [['glb','motion.glb'],['ply','base.ply'],['camera','cameras.json'],['npz','fields.npz']])$(k).href=prefix+path
+ reset();done=true
+}
+function change(){
+ stop();done=false
+ if(gl&&model)model.buffers.forEach(b=>gl.deleteBuffer(b));model=null
+ if(gl)gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);else ctx.clearRect(0,0,canvas.width,canvas.height)
+ $('stats').textContent='Загрузка';$('notice').textContent='';$('phase').value=0
+ for(let k of ['image0','image1'])$(k).removeAttribute('src')
+ for(let k of ['glb','ply','npz','camera'])$(k).removeAttribute('href')
+ let s=document.createElement('script');s.src='out/six/surfaces/'+$('pairs').value+'/view.js';s.onload=()=>s.remove()
+ s.onerror=()=>{$('stats').textContent='Не удалось загрузить модель'};document.body.appendChild(s);setTree()
+}
+function drag(c,isGraph){
+ let press=null,initial=null
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);initial=press=[e.clientX,e.clientY]}
+ c.onpointermove=e=>{if(!press)return;let a=(e.clientX-press[0])*.009,b=(e.clientY-press[1])*.009;press=[e.clientX,e.clientY]
+ if(isGraph){axisYaw+=a;axisTilt+=b;drawTree()}else{yaw+=a;pitch+=b;draw()}}
+ c.onpointerup=e=>{if(isGraph&&initial&&Math.hypot(e.clientX-initial[0],e.clientY-initial[1])<4)pickPath(e);press=initial=null}
+ c.onpointercancel=()=>{press=initial=null};c.onwheel=e=>{e.preventDefault();let z=Math.exp(-e.deltaY*.001)
+ if(isGraph){gzoom=Math.min(6,Math.max(.4,gzoom*z));drawTree()}else{zoom=Math.min(6,Math.max(.4,zoom*z));draw()}}
+}
+drag(canvas,false);drag($('graph'),true)
+$('mode').onchange=()=>{if(!$('mode').selectedIndex)stop();draw()}
+$('color').onchange=()=>{let k=+$('color').value;$('scale').innerHTML=k===0?'Совпавшие фазы · 0 <span></span> 12':k===1?'Смещение · 12+ <span></span> 0 u':'Геометрия';draw()}
+$('phase').oninput=()=>{if(!$('mode').selectedIndex)$('mode').value='2';draw()}
+$('play').onclick=()=>{if(playing)return stop();if(!model)return;if(!$('mode').selectedIndex)$('mode').value='2';playing=true;$('play').textContent='Пауза'}
+$('rotate').onclick=()=>{spinning=!spinning;$('rotate').classList.toggle('on',spinning)}
+$('reset').onclick=reset;$('pairs').onchange=change
+/*TREE*/
+</script>
+</body></html>

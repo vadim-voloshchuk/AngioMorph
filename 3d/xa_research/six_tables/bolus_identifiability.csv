@@ -1,0 +1,7 @@
+horizon,kind,links,median_width,includes_zero,both_signs,forward,reverse,narrow_forward,narrow_reverse,agreement_with_other
+2,raw,25,4.0,18,20,4,1,4,1,2
+2,adjusted,25,4.0,16,19,3,2,3,2,2
+3,raw,22,5.5,12,16,6,0,3,0,2
+3,adjusted,22,6.0,14,19,3,0,2,0,2
+5,raw,15,2.5,4,5,8,1,6,0,5
+5,adjusted,15,7.0,5,10,4,1,4,0,5
