@@ -13,3 +13,7 @@
 !src/angio/*.py
 !src/cohort/
 !src/cohort/*.py
+
+!diagnostics.html
+!DIAGNOSTICS.md
+!run_diagnostics.py

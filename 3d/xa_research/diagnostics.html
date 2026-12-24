@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; img-src data:; style-src 'unsafe-inline'">
+<title>AngioMorph • Движение и форма</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#122c37;font:16px/1.53 "Segoe UI",sans-serif}main,header>div{max-width:1340px;margin:auto;padding:20px 4%}header{background:#102832;color:#f7fdff}header>div,.row,.toolbar,.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header a,.foot a{color:#92efe0}header b{font-size:19px;letter-spacing:.5px}header b span{color:#76e3cf}header nav{display:flex;flex-wrap:wrap;gap:15px;margin-left:auto}a{color:#006861;text-underline-offset:4px}h1{font-size:clamp(28px,3vw,42px);line-height:1.13;margin:14px 0;letter-spacing:-.03em}p{margin:9px 0 15px}h2{font-size:24px;line-height:1.25;margin:1.2em 0 .45em}h3{margin:1.2em 0 .5em;font-size:18px}small,.hint{color:#536b74;font-size:14px}.kicker{color:#087369;text-transform:uppercase;letter-spacing:1.4px;font-weight:650;font-size:12px}.stage{background:#0b1c25;border-radius:16px;overflow:hidden;color:#f1fcff;box-shadow:0 10px 24px #1e415215}.toolbar,.foot{background:#153540;padding:12px 20px;font-size:14px}.toolbar{gap:16px}.foot{color:#c1d9e2}.toolbar label{display:flex;flex-wrap:wrap;gap:7px;align-items:center}select,button{font:inherit;cursor:pointer;color:inherit;background:#204651;border:1px solid #46717b;border-radius:8px;padding:7px 11px}button:hover,select:hover{border-color:#64e0c9}button:focus-visible,select:focus-visible{outline:2px solid #f7b264}option{color:#f9ffff;background:#163742}#play{background:#70e1c9;border:none;color:#12333c;min-width:100px;font-weight:600}input{accent-color:#70e1c9}#phase{flex:1;min-width:110px}.viz{display:grid;grid-template-columns: minmax(0,1fr) min(26vw,265px);padding:10px;gap:8px}.main,.side{position:relative}canvas{display:block;width:100%;height:100%}#cloud{position:absolute;touch-action:none;cursor:grab}#cloud:active{cursor:grabbing}.main{min-height:320px;background:radial-gradient(ellipse at center,#153340,#0b1c25 75%)}.side{background:#0b202b;border-radius:8px;margin:3px;overflow:hidden}.tag,.legend,.status{position:absolute;pointer-events:none;left:13px;font-size:13px;color:#d6e5ec}.tag,.status{top:10px}.tag{background:#0b1c25bf;border-radius:5px;padding:2px 6px}.legend{bottom:8px}.legend span{background:linear-gradient(to right,#64e3d1,#ffc069);display:inline-block;width:90px;height:7px;border-radius:4px;margin:0 10px}.label{color:#80ead8}.flat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:22px 0}.flat div,article,.card{background:white;border:1px solid #d5e0e4;border-radius:13px;padding:16px 21px}.flat span{font-size:13px;font-weight:600;color:#4f6976}.flat b{display:block;color:#07695e;font-variant-numeric:tabular-nums;font-size:26px}.flat p{font-size:14px;margin:0}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#e2ebec;color:#204251;border:1px solid #bfd2d7;font-weight:600}.tabs button.on{background:#0c615a;color:white;border-color:#0c615a}article{padding:21px 26px}article h2{margin-top:0}article p{max-width:98ch}article strong{color:#00625b}article p:first-of-type{font-size:18px}.table{overflow-x:auto;border-radius:8px;border:1px solid #dfebed;margin:11px 0 19px}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}thead,th{background:#e6f0f0;color:#26505b}td,th{padding:7px 12px;text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}tr:nth-child(even){background:#f4f8f8}tr:hover{background:#dcf4ef}.bottom{border-top:1px solid #c1d1d6;margin-top:27px;padding:17px 0;font-size:14px}.bottom a{display:inline-block;margin:0 12px 5px 0}details{margin-top:12px}summary{cursor:pointer;color:#00665f;font-weight:600}#problem{color:#ffcca3}#model{max-width:100%}
+@media(max-width:750px){body{font-size:15px}.flat{grid-template-columns:1fr;gap:7px}.viz{grid-template-columns:1fr}.side{display:inline-block;width:48%}.main{min-height:340px}.toolbar,.foot{gap:9px;padding:11px}.tabs{font-size:14px}article{padding:15px}.toolbar label{max-width:100%}header nav{margin-left:0}#stats{width:100%}.legend{font-size:11px}}
+@media print{header,.toolbar,.foot,.tabs,.stage{display:none}article[hidden]{display:block}article{break-before:page;border:0}table{font-size:11px}body{background:white}}
+</style></head>
+<body><header><div><b>Angio<span>Morph</span> &nbsp; / &nbsp; XA</b><nav><a href="DIAGNOSTICS.md">Текст и источники</a><a href="index.html">Предыдущий отчёт</a></nav></div></header><main><h1>Проверка 4D и тонких ветвей</h1><p>6 исследований · 17 серий · 15 проверок переноса · 173 контрольных кадра. Только для исследования.</p><section id="results"><h2>Где есть измеримый выигрыш</h2>
+<div class="flat"><div><span>Перенос local · Dice</span><b>0,23755 → 0,23404</b><p>На входах совпадение выросло в 29 из 30 проекций.</p></div><div><span>Статика · с помощью третьей серии</span><b>0,23755 → 0,34951</b><p>Поправка совмещения по другим кадрам XA.</p></div><div><span>С опорной маской</span><b>4 участка</b><p>Для отбора доступна одна опорная маска. Новых подтверждённых соединений нет.</p></div></div><p>Разные секции используют разные представления и критерии. В проверке переноса каждое из пяти исследований даёт три разбиения. Для шестого есть только пара, поэтому независимой оценки с другого ракурса нет.</p>
+<nav class="tabs" id="tabs"></nav>
+<article data-tab="Причины"><h2>1. Где теряется выигрыш 4D</h2>
+<p><strong>Движение лучше описывает два входа, но не устраняет смещение в третьем ракурсе.</strong> У локального поля улучшились 29 из 30 входных проекций. При переносе улучшились 6 из 15. Устойчивого выигрыша по сравнению со статикой на пяти исследованиях нет.</p>
+<h3>Одинаковые 7 000 точек в 12 фазах</h3><div class="table"><table><thead><tr><th>Поле</th><th>Входы · Dice</th><th>Третий · Dice</th><th>F1 осей</th><th>Сдвиг центра, px</th><th>Переменная ошибка, px</th></tr></thead><tbody>
+<tr><td>static</td><td>0,38927</td><td>0,23755</td><td>0,16797</td><td>64,55878</td><td>14,68554</td></tr>
+<tr><td>local</td><td>0,51337</td><td>0,23404</td><td>0,16600</td><td>72,93004</td><td>13,34866</td></tr>
+<tr><td>periodic</td><td>0,47957</td><td>0,23560</td><td>0,16705</td><td>73,28166</td><td>12,86216</td></tr>
+<tr><td>cardiac</td><td>0,47400</td><td>0,23668</td><td>0,16748</td><td>71,20191</td><td>12,33012</td></tr>
+<tr><td>global</td><td>0,42767</td><td>0,23408</td><td>0,16445</td><td>72,80104</td><td>12,67487</td></tr>
+<tr><td>no_translation</td><td>0,40882</td><td>0,23819</td><td>0,16855</td><td>64,23490</td><td>15,14630</td></tr>
+<tr><td>shift6</td><td>0,32401</td><td>0,22516</td><td>0,16226</td><td>72,69288</td><td>22,32908</td></tr>
+</tbody></table></div>
+<p>У local постоянная составляющая даёт в медиане 95,05% квадратичной ошибки положения центра силуэта. Это доля ошибки центра, не доля ошибки Dice. На центр влияют проекция, видимость ветвей, контрастирование и выбор компоненты. Измерение не позволяет однозначно обвинить калибровку камеры.</p>
+<p>При повороте фазы на полцикла Dice local падает до 0,22516. Среди 248 832 сочетаний циклических сдвигов по пяти исследованиям 9,74% дают Dice не хуже штатного. Подбор фазы по разметке третьего вида дал бы 0,24384 при одной поправке на серию и 0,25577 при индивидуальной поправке на кадр. Это подсказка о чувствительности оценки, такие варианты нельзя выбирать для независимой проверки.</p>
+<h3>Вклад сдвига и масштаба при доступе к разметке</h3><div class="table"><table><thead><tr><th>Режим</th><th>Dice статики</th><th>F1 осей</th><th>Изменение Dice</th></tr></thead><tbody>
+<tr><td>raw</td><td>0,23755</td><td>0,16797</td><td>0,00000</td></tr>
+<tr><td>oracle_translation</td><td>0,35607</td><td>0,23135</td><td>0,11852</td></tr>
+<tr><td>oracle_similarity</td><td>0,37640</td><td>0,24811</td><td>0,13885</td></tr>
+<tr><td>split_translation</td><td>0,34791</td><td>0,22676</td><td>0,11036</td></tr>
+<tr><td>split_similarity</td><td>0,36370</td><td>0,24204</td><td>0,12615</td></tr>
+</tbody></table></div>
+<p>oracle использует разметку всей проверяемой серии, split переносит поправку с противоположной временной половины. Даже с доступом к разметке сохраняется большое расхождение формы.</p>
+</article>
+<article data-tab="Траектории"><h2>2. Насколько правдоподобно движение</h2>
+<p><strong>Фаза несёт слабый сигнал формы. Предсказанная локальная амплитуда слишком велика для измеренных двумерных перемещений.</strong> На 1 131 паре кадров проверены изменения центра и квадратного корня матрицы ковариации силуэта. В 1 107 парах нашлось не менее 12 локальных треков Лукаса — Канаде по исходным снимкам.</p>
+<h3>Ошибки в поле шириной 512 пикселей. Меньше лучше</h3><div class="table"><table><thead><tr><th>Поле</th><th>Сдвиг фаз</th><th>Центр</th><th>Форма</th><th>Локальная ошибка</th><th>Косинус</th></tr></thead><tbody>
+<tr><td>static</td><td>0</td><td>14,50057</td><td>10,43882</td><td>7,13895</td><td>0,00000</td></tr>
+<tr><td>global</td><td>0</td><td>13,50645</td><td>10,72492</td><td>7,12855</td><td>0,03852</td></tr>
+<tr><td>global</td><td>6</td><td>19,40598</td><td>10,56582</td><td>7,14882</td><td>-0,02275</td></tr>
+<tr><td>local</td><td>0</td><td>15,51357</td><td>10,67657</td><td>12,55930</td><td>0,09025</td></tr>
+<tr><td>local</td><td>6</td><td>22,13989</td><td>13,16189</td><td>14,41641</td><td>-0,08131</td></tr>
+<tr><td>cardiac</td><td>0</td><td>14,41047</td><td>10,11230</td><td>10,80044</td><td>0,10440</td></tr>
+<tr><td>cardiac</td><td>6</td><td>19,78957</td><td>12,48687</td><td>11,71975</td><td>-0,09372</td></tr>
+</tbody></table></div>
+<p>Нулевой сдвиг соответствует расчётной фазе, 6 означает сдвиг на полцикла. После удаления общего переноса Cardiac повышает локальную ошибку с 7,139 до 10,800 px. При оценке масштаба движения по четырём другим исследованиям остаётся 4,8–9,0% амплитуды. Ошибка снижается до 7,117 px. На длинных интервалах преимущество исчезает. Треки оптического потока сами содержат ошибки и не служат трёхмерным эталоном.</p>
+<h3>Проверка амплитуды Cardiac на исключённом исследовании</h3><div class="table"><table><thead><tr><th>Интервал</th><th>Статика</th><th>После коррекции</th><th>Неверная фаза</th><th>Лучше статики из 5</th></tr></thead><tbody>
+<tr><td>all</td><td>7,13895</td><td>7,11694</td><td>7,21732</td><td>4</td></tr>
+<tr><td>close</td><td>5,70012</td><td>5,64891</td><td>5,79700</td><td>4</td></tr>
+<tr><td>far</td><td>8,05592</td><td>8,05827</td><td>8,12076</td><td>3</td></tr>
+</tbody></table></div>
+</article>
+<article data-tab="Модели 4D"><h2>3. Новые поля движения и деформируемые гауссианы</h2>
+<p><strong>При одинаковом отображении точек расхождения с базой малы.</strong> Геометрия с меньшим растяжением стала более регулярной. Перенос в неизвестный ракурс остаётся слабым. Сравнение каждого метода с собственной неподвижной формой отделяет влияние движения от выбора этой формы.</p>
+<h3>Модели малого ранга и локальная жёсткость</h3><div class="table"><table><thead><tr><th>Модель</th><th>Dice</th><th>F1</th><th>Тонкие</th><th>Полцикла · Dice</th><th>Лучше из 5</th></tr></thead><tbody>
+<tr><td>static</td><td>0,23755</td><td>0,16797</td><td>0,34761</td><td>0,23755</td><td>0</td></tr>
+<tr><td>cardiac</td><td>0,23668</td><td>0,16748</td><td>0,34191</td><td>0,22852</td><td>2</td></tr>
+<tr><td>rank1</td><td>0,23622</td><td>0,16605</td><td>0,34048</td><td>0,22798</td><td>3</td></tr>
+<tr><td>rank2</td><td>0,23423</td><td>0,16594</td><td>0,33844</td><td>0,22781</td><td>3</td></tr>
+<tr><td>rank2_ac</td><td>0,23544</td><td>0,16794</td><td>0,35254</td><td>0,23249</td><td>1</td></tr>
+<tr><td>arap</td><td>0,23694</td><td>0,16812</td><td>0,34477</td><td>0,22876</td><td>2</td></tr>
+<tr><td>arap_ac</td><td>0,23579</td><td>0,16807</td><td>0,35297</td><td>0,23068</td><td>2</td></tr>
+<tr><td>arap_shape</td><td>0,23555</td><td>0,16655</td><td>0,34495</td><td>0,23537</td><td>1</td></tr>
+<tr><td>arap_half</td><td>0,23736</td><td>0,16756</td><td>0,34853</td><td>0,23287</td><td>1</td></tr>
+</tbody></table></div>
+<p>rank1 и rank2 аппроксимируют траектории одним или двумя пространственными режимами. ARAP оценивает локальные вращения и ограничивает изменение расстояний до соседей. Средняя взвешенная ошибка расстояний по 16 парам уменьшилась с 0,12162 до 0,10259 условной единицы. Суффикс ac означает вычитание среднего за цикл.</p>
+<h3>Обучение на двух входах для каждой пары</h3><div class="table"><table><thead><tr><th>Модель</th><th>Dice</th><th>F1</th><th>Тонкие</th><th>Полцикла · Dice</th><th>Лучше из 5</th></tr></thead><tbody>
+<tr><td>static</td><td>0,23755</td><td>0,16797</td><td>0,34761</td><td>0,23755</td><td>0</td></tr>
+<tr><td>cardiac</td><td>0,23668</td><td>0,16748</td><td>0,34191</td><td>0,22852</td><td>2</td></tr>
+<tr><td>fixed</td><td>0,23616</td><td>0,16586</td><td>0,32685</td><td>0,23616</td><td>2</td></tr>
+<tr><td>single</td><td>0,23650</td><td>0,16735</td><td>0,32943</td><td>0,22875</td><td>2</td></tr>
+<tr><td>single_still</td><td>0,23493</td><td>0,16550</td><td>0,32472</td><td>0,23493</td><td>2</td></tr>
+<tr><td>single_motion</td><td>0,23759</td><td>0,16856</td><td>0,35471</td><td>0,23037</td><td>2</td></tr>
+<tr><td>dual</td><td>0,23729</td><td>0,16896</td><td>0,34539</td><td>0,22932</td><td>2</td></tr>
+<tr><td>dual_still</td><td>0,23474</td><td>0,16595</td><td>0,33605</td><td>0,23474</td><td>2</td></tr>
+<tr><td>dual_motion</td><td>0,23748</td><td>0,16858</td><td>0,35467</td><td>0,22923</td><td>2</td></tr>
+<tr><td>dual_unwarped</td><td>0,23685</td><td>0,16847</td><td>0,34387</td><td>0,22975</td><td>2</td></tr>
+</tbody></table></div>
+<p>Для каждого из 16 наборов обучены три модели на CUDA. Применён дифференцируемый проектор с изотропным гауссовым ядром на детекторе, граф из 145 узлов, три гармоники и 115 шагов оптимизации. Использованы маски и относительное затемнение по XA. В fixed корректируется только базовая форма, в single добавлено периодическое движение. В dual отдельно обучаются монотонная поправка фаз и изменение оптической плотности по времени каждой инъекции.</p>
+<p>dual_still показывает среднюю форму dual без движения. dual_motion переносит только переменную часть на прежнюю базу. dual_unwarped отключает поправку времени при выводе. Для проверки всех вариантов используется одинаковый диск радиусом 2 px. Выигрыш dual над своей средней формой сохраняется по группе, но исходная статика по Dice остаётся чуть выше.</p>
+</article>
+<article data-tab="Силуэт"><h2>4. Зависимость от способа отображения</h2>
+<p><strong>На плотном силуэте перенос переменной части dual чуть превысил статику по Dice.</strong> Разница всего 0,00022, знак меняется при исключении отдельных исследований. Доказательств превосходства нет.</p>
+<h3>Обратный перенос плотной маски по движению 7 000 точек</h3><div class="table"><table><thead><tr><th>Поле</th><th>Dice</th><th>F1</th><th>Тонкие</th><th>Неверная фаза · Dice</th><th>Лучше из 5</th></tr></thead><tbody>
+<tr><td>static</td><td>0,24552</td><td>0,12530</td><td>0,17449</td><td>0,24552</td><td>0</td></tr>
+<tr><td>cardiac</td><td>0,24525</td><td>0,13031</td><td>0,17660</td><td>0,23918</td><td>3</td></tr>
+<tr><td>local</td><td>0,24426</td><td>0,12991</td><td>0,17694</td><td>0,23705</td><td>2</td></tr>
+<tr><td>dual</td><td>0,24548</td><td>0,13118</td><td>0,18594</td><td>0,24185</td><td>2</td></tr>
+<tr><td>dual_motion</td><td>0,24574</td><td>0,12722</td><td>0,17897</td><td>0,24125</td><td>3</td></tr>
+</tbody></table></div>
+<p>Сохранён полный силуэт статической воксельной компоненты. Для обратного отображения рассчитано поле на сетке 144² по 12 ближайшим проекциям. При наложении нескольких глубин их движения усредняются. Это проверка чувствительности изображения, не построение нового объёма.</p>
+<h3>Перенос фиксированных точек оси без повторного извлечения скелета</h3><div class="table"><table><thead><tr><th>Поле</th><th>F1</th><th>Тонкие</th><th>Неверная фаза · F1</th><th>Неверная фаза · тонкие</th><th>Лучше из 5</th></tr></thead><tbody>
+<tr><td>static</td><td>0,12530</td><td>0,17449</td><td>0,12530</td><td>0,17449</td><td>0</td></tr>
+<tr><td>cardiac</td><td>0,12212</td><td>0,17548</td><td>0,12332</td><td>0,18005</td><td>1</td></tr>
+<tr><td>dual</td><td>0,12616</td><td>0,18488</td><td>0,12676</td><td>0,18875</td><td>3</td></tr>
+<tr><td>ac</td><td>0,12157</td><td>0,17651</td><td>0,12397</td><td>0,17968</td><td>0</td></tr>
+<tr><td>ac_half</td><td>0,11651</td><td>0,16583</td><td>0,11928</td><td>0,16943</td><td>0</td></tr>
+<tr><td>ac_quarter</td><td>0,11544</td><td>0,16030</td><td>0,11793</td><td>0,16479</td><td>0</td></tr>
+</tbody></table></div>
+<p>При повторном извлечении скелета F1 варианта dual равен 0,13118. При переносе тех же осевых отсчётов он равен 0,12616, а в неправильной фазе 0,12676. Часть кажущегося улучшения осей зависит от растеризации. Для оценки ветвей одного F1 недостаточно.</p>
+<h3>Перекрытие осей и масок по clDice</h3><div class="table"><table><thead><tr><th>Регистрация</th><th>Поле</th><th>Сдвиг фаз</th><th>clDice</th><th>Точность</th><th>Полнота</th><th>F1 осей</th></tr></thead><tbody>
+<tr><td>raw</td><td>static</td><td>0</td><td>0,22834</td><td>0,14753</td><td>0,60552</td><td>0,12530</td></tr>
+<tr><td>raw</td><td>dual</td><td>0</td><td>0,23186</td><td>0,15056</td><td>0,60210</td><td>0,13118</td></tr>
+<tr><td>raw</td><td>dual</td><td>6</td><td>0,22990</td><td>0,14956</td><td>0,57713</td><td>0,13027</td></tr>
+<tr><td>raw</td><td>dual_motion</td><td>0</td><td>0,22811</td><td>0,14576</td><td>0,61687</td><td>0,12722</td></tr>
+<tr><td>raw</td><td>dual_motion</td><td>6</td><td>0,22928</td><td>0,14828</td><td>0,59759</td><td>0,12984</td></tr>
+<tr><td>regular_near</td><td>static</td><td>0</td><td>0,28458</td><td>0,18652</td><td>0,74947</td><td>0,15420</td></tr>
+<tr><td>regular_near</td><td>dual</td><td>0</td><td>0,28514</td><td>0,18582</td><td>0,74501</td><td>0,15668</td></tr>
+<tr><td>regular_near</td><td>dual</td><td>6</td><td>0,27537</td><td>0,18125</td><td>0,70016</td><td>0,15187</td></tr>
+<tr><td>regular_near</td><td>dual_motion</td><td>0</td><td>0,28441</td><td>0,18406</td><td>0,76510</td><td>0,15399</td></tr>
+<tr><td>regular_near</td><td>dual_motion</td><td>6</td><td>0,27926</td><td>0,18190</td><td>0,73061</td><td>0,15239</td></tr>
+</tbody></table></div>
+<p>clDice объединяет две доли гармоническим средним. Это доля скелета прогноза в контрольной маске и доля контрольного скелета в маске прогноза. У каждой метрики свой допуск. Попадание внутрь широкой маски ещё не означает, что ось совпала с точностью два пикселя.</p>
+<p>Без регистрации clDice плотного dual составил 0,23186 против 0,22834 у исходной формы. Выигрыш обнаружен в 9 из 15 разбиений и у 4 из 5 исследований. При исключении по одному исследованию прирост от 0,00038 до 0,00812. После регистрации разница уменьшается до 0,00056 и при исключении отдельных исследований меняет знак.</p>
+</article>
+<article data-tab="Регистрация"><h2>5. Что даёт дополнительный ракурс</h2>
+<p><strong>Наиболее крупный прирост обеспечило совмещение по снимкам проверяемого ракурса.</strong> Его нельзя выдавать за улучшение независимой 3D-реконструкции. Контрольные маски не использовались для нахождения этих поправок.</p>
+<h3>Статическая форма и те же параметры для движения</h3><div class="table"><table><thead><tr><th>Поправка</th><th>Поле</th><th>Dice</th><th>F1 осей</th><th>Относительно статики</th></tr></thead><tbody>
+<tr><td>raw</td><td>static</td><td>0,23755</td><td>0,16797</td><td>0,00000</td></tr>
+<tr><td>unit</td><td>static</td><td>0,33488</td><td>0,21830</td><td>0,00000</td></tr>
+<tr><td>scale</td><td>static</td><td>0,34260</td><td>0,22703</td><td>0,00000</td></tr>
+<tr><td>regular</td><td>static</td><td>0,34212</td><td>0,22489</td><td>0,00000</td></tr>
+<tr><td>unit_near</td><td>static</td><td>0,34330</td><td>0,22216</td><td>0,00000</td></tr>
+<tr><td>regular_near</td><td>static</td><td>0,34951</td><td>0,22876</td><td>0,00000</td></tr>
+<tr><td>regular_near</td><td>local</td><td>0,34055</td><td>0,22708</td><td>-0,00896</td></tr>
+<tr><td>regular_near</td><td>cardiac</td><td>0,34730</td><td>0,22863</td><td>-0,00221</td></tr>
+</tbody></table></div>
+<p>unit оценивает сдвиг, scale добавляет изотропный масштаб, regular штрафует отклонение масштаба от единицы, near уточняет перенос по ближайшим разрешённым кадрам противоположной чётности. При добавлении регуляризованного масштаба к локальному сдвигу Dice вырос на 0,00622 в среднем, улучшение наблюдалось в 9 из 15 разбиений и у 4 из 5 исследований.</p>
+<h3>Проверка на прежних сдвигах без масштабирования</h3><div class="table"><table><thead><tr><th>Источник поправки</th><th>Поле</th><th>Dice</th><th>F1</th><th>Тонкие</th><th>Изменение Dice</th></tr></thead><tbody>
+<tr><td>far_nominal</td><td>static</td><td>0,29488</td><td>0,19718</td><td>0,38792</td><td>0,00000</td></tr>
+<tr><td>far_nominal</td><td>cardiac</td><td>0,29610</td><td>0,19931</td><td>0,37938</td><td>0,00122</td></tr>
+<tr><td>far_nominal</td><td>periodic_centered</td><td>0,29858</td><td>0,19755</td><td>0,37104</td><td>0,00370</td></tr>
+<tr><td>local_nominal</td><td>static</td><td>0,32458</td><td>0,21388</td><td>0,41480</td><td>0,00000</td></tr>
+<tr><td>local_nominal</td><td>cardiac</td><td>0,31986</td><td>0,21294</td><td>0,40623</td><td>-0,00472</td></tr>
+<tr><td>local_nominal</td><td>periodic_centered</td><td>0,32590</td><td>0,21196</td><td>0,39682</td><td>0,00132</td></tr>
+</tbody></table></div>
+<p>far_nominal оценивает смещение по удалённым кадрам, local_nominal по ближайшим кадрам другой чётности. centered вычитает медианное движение проекции. После локального совмещения общий перенос может учитываться дважды.</p>
+<h3>Новая модель с той же зафиксированной поправкой regular_near</h3><div class="table"><table><thead><tr><th>Опора</th><th>Поле</th><th>Без поправки</th><th>Только сдвиг</th><th>С масштабом</th><th>F1</th><th>Полцикла · Dice</th><th>Тонкие</th></tr></thead><tbody>
+<tr><td>dense</td><td>static</td><td>0,24552</td><td>0,32946</td><td>0,33884</td><td>0,15420</td><td>0,33884</td><td>0,19718</td></tr>
+<tr><td>dense</td><td>dual</td><td>0,24548</td><td>0,32874</td><td>0,33765</td><td>0,15668</td><td>0,32412</td><td>0,21111</td></tr>
+<tr><td>dense</td><td>dual_motion</td><td>0,24574</td><td>0,32799</td><td>0,33870</td><td>0,15399</td><td>0,33045</td><td>0,20432</td></tr>
+<tr><td>points</td><td>static</td><td>0,23755</td><td>0,34330</td><td>0,34951</td><td>0,22876</td><td>0,34951</td><td>0,43380</td></tr>
+<tr><td>points</td><td>dual</td><td>0,23729</td><td>0,33868</td><td>0,34590</td><td>0,22735</td><td>0,32918</td><td>0,41264</td></tr>
+<tr><td>points</td><td>dual_motion</td><td>0,23748</td><td>0,34039</td><td>0,34824</td><td>0,22941</td><td>0,33564</td><td>0,43375</td></tr>
+</tbody></table></div>
+</article>
+<article data-tab="Мелкие ветви"><h2>6. Где теряются тонкие участки</h2>
+<p><strong>Основное отсеивание происходит ещё до проверки направления.</strong> Из 907 исходных фрагментов 257 отвечают условиям длины и тонкости в проекции. Для них только 10,12% опор находятся в двух пикселях от любой оси. Требование тонкости оставляет 4,74%, определимости касательной 4,71%, угла до 35° всего 2,11%.</p>
+<h3>Покадровый тест на исходных фрагментах. Доли от 0 до 1</h3><div class="table"><table><thead><tr><th>Условие</th><th>Доля опор</th><th>Попадания из 2904</th><th>Доля попаданий</th><th>Смещённый контроль</th><th>Устойчивые</th></tr></thead><tbody>
+<tr><td>near2</td><td>0,10120</td><td>143</td><td>0,04924</td><td>0,04976</td><td>1</td></tr>
+<tr><td>near_thin</td><td>0,04741</td><td>57</td><td>0,01963</td><td>0,01713</td><td>0</td></tr>
+<tr><td>near_oriented</td><td>0,04706</td><td>56</td><td>0,01928</td><td>0,01627</td><td>0</td></tr>
+<tr><td>strict</td><td>0,02107</td><td>29</td><td>0,00999</td><td>0,00818</td><td>0</td></tr>
+<tr><td>no_width</td><td>0,04380</td><td>68</td><td>0,02342</td><td>0,02118</td><td>0</td></tr>
+<tr><td>no_angle</td><td>0,04706</td><td>56</td><td>0,01928</td><td>0,01627</td><td>0</td></tr>
+<tr><td>nearest_eligible</td><td>0,02312</td><td>37</td><td>0,01274</td><td>0,01007</td><td>0</td></tr>
+<tr><td>shift_crossfit</td><td>0,02142</td><td>22</td><td>0,00758</td><td>0,00956</td><td>0</td></tr>
+</tbody></table></div>
+<p>Требуется не менее 60% совпадающих опор на кадре и не менее 50% успешных кадров. Даже при смягчении одного фильтра сохраняется много случайных совпадений. В независимой проверке ни одно из 65 тонких соединений не прошло исходный критерий. После уточнения осей результат 0 из 99. Наборы могут пересекаться.</p>
+<h3>Движение в проверяемой серии. Доли от 0 до 1</h3><div class="table"><table><thead><tr><th>Перенос</th><th>Объект</th><th>Проверки</th><th>Доля попаданий</th><th>Контроль</th><th>Устойчивые</th><th>Без устойчивой копии</th></tr></thead><tbody>
+<tr><td>zero</td><td>original</td><td>2904</td><td>0,00999</td><td>0,00818</td><td>0</td><td>0</td></tr>
+<tr><td>zero</td><td>link</td><td>813</td><td>0,01353</td><td>0,01076</td><td>0</td><td>0</td></tr>
+<tr><td>zero</td><td>positive</td><td>12762</td><td>0,06355</td><td>0,04582</td><td>11</td><td>7</td></tr>
+<tr><td>flow_fb</td><td>original</td><td>2904</td><td>0,00723</td><td>0,00809</td><td>0</td><td>0</td></tr>
+<tr><td>flow_fb</td><td>link</td><td>813</td><td>0,00369</td><td>0,01230</td><td>0</td><td>0</td></tr>
+<tr><td>flow_fb</td><td>positive</td><td>12762</td><td>0,16510</td><td>0,04335</td><td>111</td><td>84</td></tr>
+</tbody></table></div>
+<p>Для проверки достижимости теста взяли 1 187 известных двумерных отрезков из опорных масок. Двунаправленный поток DIS по XA повысил совпадение на остальных кадрах с 6,35% до 16,51% и число устойчивых отрезков с 11 до 111. Для независимых 3D-фрагментов улучшения нет. Хорошее отслеживание помогает, когда стартовая позиция верна.</p>
+<h3>Перенос самих ветвей в 3D из двух входов</h3><div class="table"><table><thead><tr><th>Оси</th><th>Поле</th><th>Связей</th><th>Кадры × связи</th><th>Доля попаданий</th><th>Контроль</th><th>Устойчивые</th></tr></thead><tbody>
+<tr><td>branch</td><td>static</td><td>65</td><td>813</td><td>0,01353</td><td>0,01076</td><td>0</td></tr>
+<tr><td>branch</td><td>local</td><td>65</td><td>813</td><td>0,01476</td><td>0,01230</td><td>0</td></tr>
+<tr><td>branch</td><td>periodic</td><td>65</td><td>813</td><td>0,00984</td><td>0,01076</td><td>0</td></tr>
+<tr><td>branch</td><td>oscillatory</td><td>65</td><td>813</td><td>0,01107</td><td>0,01046</td><td>0</td></tr>
+<tr><td>branch</td><td>reversed</td><td>65</td><td>813</td><td>0,01599</td><td>0,01630</td><td>0</td></tr>
+<tr><td>combined</td><td>static</td><td>99</td><td>1112</td><td>0,02428</td><td>0,01034</td><td>0</td></tr>
+<tr><td>combined</td><td>local</td><td>99</td><td>1112</td><td>0,00899</td><td>0,00989</td><td>0</td></tr>
+<tr><td>combined</td><td>periodic</td><td>99</td><td>1112</td><td>0,01259</td><td>0,00832</td><td>0</td></tr>
+<tr><td>combined</td><td>oscillatory</td><td>99</td><td>1112</td><td>0,01349</td><td>0,01461</td><td>0</td></tr>
+<tr><td>combined</td><td>reversed</td><td>99</td><td>1112</td><td>0,01349</td><td>0,01169</td><td>0</td></tr>
+</tbody></table></div>
+<p>На каждой оси вычислено поле по двум входным маскам, проекции повторно проверены с сохранением исходных опор и пересчётом касательных. Сравнены исходные и уточнённые оси, 5 полей и 3 режима регистрации. Во всех 60 группах фрагментов и связей число устойчивых совпадений равно нулю.</p>
+<h3>Временной отбор по входам. Оставлено 4 900 из 7 000 точек</h3><div class="table"><table><thead><tr><th>Движение</th><th>Фильтр</th><th>Точек</th><th>Dice</th><th>F1</th><th>Тонкие</th></tr></thead><tbody>
+<tr><td>static</td><td>full</td><td>7000</td><td>0,23755</td><td>0,16797</td><td>0,34761</td></tr>
+<tr><td>static</td><td>random</td><td>4900</td><td>0,22887</td><td>0,16859</td><td>0,32630</td></tr>
+<tr><td>static</td><td>fixed</td><td>4900</td><td>0,21862</td><td>0,15864</td><td>0,26842</td></tr>
+<tr><td>static</td><td>moving</td><td>4900</td><td>0,21881</td><td>0,15656</td><td>0,25844</td></tr>
+<tr><td>static</td><td>radius</td><td>4900</td><td>0,21872</td><td>0,15795</td><td>0,25899</td></tr>
+<tr><td>static</td><td>dark</td><td>4900</td><td>0,21837</td><td>0,15680</td><td>0,26125</td></tr>
+<tr><td>static</td><td>profile</td><td>4900</td><td>0,21879</td><td>0,15783</td><td>0,26195</td></tr>
+<tr><td>cardiac</td><td>full</td><td>7000</td><td>0,23668</td><td>0,16748</td><td>0,34191</td></tr>
+<tr><td>cardiac</td><td>random</td><td>4900</td><td>0,22829</td><td>0,16963</td><td>0,32504</td></tr>
+<tr><td>cardiac</td><td>fixed</td><td>4900</td><td>0,21740</td><td>0,15902</td><td>0,25354</td></tr>
+<tr><td>cardiac</td><td>moving</td><td>4900</td><td>0,21666</td><td>0,15670</td><td>0,24738</td></tr>
+<tr><td>cardiac</td><td>radius</td><td>4900</td><td>0,21699</td><td>0,15708</td><td>0,24825</td></tr>
+<tr><td>cardiac</td><td>dark</td><td>4900</td><td>0,21651</td><td>0,15725</td><td>0,25135</td></tr>
+<tr><td>cardiac</td><td>profile</td><td>4900</td><td>0,21708</td><td>0,15826</td><td>0,25188</td></tr>
+</tbody></table></div>
+<p>Проверены покрытие во времени, согласие радиусов, относительное затемнение и ранги видимости. random усредняет три случайных поднабора того же размера. Жёсткая фильтрация убирает слабые ветви чаще, чем случайный отбор. Время разных инъекций не образует единой шкалы прихода контраста.</p>
+<h3>Одинаковый бюджет точек и пространственная квота</h3><div class="table"><table><thead><tr><th>Метод</th><th>Точек</th><th>Dice</th><th>F1 осей</th><th>Тонкие</th><th>Лучше случайного по тонким из 5</th></tr></thead><tbody>
+<tr><td>full</td><td>7000</td><td>0,23755</td><td>0,16797</td><td>0,34761</td><td>4</td></tr>
+<tr><td>profile</td><td>4900</td><td>0,21879</td><td>0,15783</td><td>0,26195</td><td>0</td></tr>
+<tr><td>strat_profile</td><td>4900</td><td>0,22813</td><td>0,16642</td><td>0,31938</td><td>1</td></tr>
+<tr><td>strat_random</td><td>4900</td><td>0,22911</td><td>0,16773</td><td>0,32820</td><td>3</td></tr>
+<tr><td>farthest</td><td>4900</td><td>0,23138</td><td>0,17065</td><td>0,35166</td><td>5</td></tr>
+<tr><td>random</td><td>4900</td><td>0,22887</td><td>0,16859</td><td>0,32630</td><td>0</td></tr>
+</tbody></table></div>
+<p>При отборе максимально удалённых точек farthest полнота тонких осей выросла с 0,32630 до 0,35166 относительно случайного отбора. Рост наблюдался во всех пяти исследованиях. Относительно всех 7 000 точек F1 осей тоже выше, но Dice хуже. Дополнительных наблюдений в этой процедуре нет.</p>
+<h3>Прогноз поддержки фрагментов с исключением целого исследования</h3><div class="table"><table><thead><tr><th>Метод</th><th>MSE</th><th>MAE</th><th>Верхняя пятая часть</th><th>Контроль</th></tr></thead><tbody>
+<tr><td>constant</td><td>0,00096</td><td>0,01567</td><td>0,00776</td><td>0,00705</td></tr>
+<tr><td>small_radius</td><td>0,00097</td><td>0,01587</td><td>0,00780</td><td>0,00751</td></tr>
+<tr><td>ridge</td><td>0,00104</td><td>0,01640</td><td>0,00709</td><td>0,00780</td></tr>
+<tr><td>sgc2</td><td>0,00104</td><td>0,01627</td><td>0,00548</td><td>0,00543</td></tr>
+<tr><td>ridge_sgc2</td><td>0,00110</td><td>0,01669</td><td>0,00948</td><td>0,00778</td></tr>
+</tbody></table></div>
+<p>Упрощённая графовая свёртка SGC с двумя шагами передачи признаков и линейной регрессией предсказывает частоту совпадений. Каждый раз обучение использует четыре других исследования. Только у 22 из 257 фрагментов есть хотя бы одно совпадение. По среднеквадратичной ошибке базовая константа оказалась лучше регрессии и обеих графовых моделей. Здесь не обучалась полная сеть для восстановления 3D из двух проекций.</p>
+</article>
+<article data-tab="Кандидаты"><h2>7. Что можно проследить с опорной маской</h2>
+<p><strong>Четыре коротких участка исходных путей в двух исследованиях заслуживают ручной проверки. Ни один новый мостик не подтверждён.</strong> Отдельный опыт использует одну маску третьего вида для начального отбора. Все остальные 158 кадров третьих серий рассматриваются после фиксации прогнозов.</p>
+<h3>Сопоставление на дополнительном ракурсе</h3><div class="table"><table><thead><tr><th>Коррекция</th><th>Тип</th><th>На входе</th><th>Прошли опору</th><th>Устойчивые</th><th>Устойчивые копии</th><th>Без устойчивой копии</th></tr></thead><tbody>
+<tr><td>fixed</td><td>original</td><td>553</td><td>15</td><td>1</td><td>8</td><td>1</td></tr>
+<tr><td>fixed</td><td>link</td><td>16</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>global</td><td>original</td><td>553</td><td>18</td><td>2</td><td>8</td><td>2</td></tr>
+<tr><td>global</td><td>link</td><td>16</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>local</td><td>original</td><td>553</td><td>61</td><td>6</td><td>50</td><td>2</td></tr>
+<tr><td>local</td><td>link</td><td>16</td><td>3</td><td>0</td><td>3</td><td>0</td></tr>
+</tbody></table></div>
+<p>Из 1 112 проверенных окон 553 исходных отрезка и 16 предполагаемых соединений прошли критерий на двух входах. fixed сохраняет исходную проекцию, global использует сдвиг и масштаб по опоре, local добавляет локальный поиск. Дальше применяется DIS. К каждому окну добавлено 16 сдвинутых контролей с тем же поиском.</p>
+<p>На 1 707 сочетаний окна и метода получено пять прохождений без устойчивого смещённого аналога, одно окно повторяется. Даже лучший ранг 1/17 равен 5,88% до учёта множественности. Это не статистическое подтверждение анатомии. Координаты кандидатов хранятся отдельно, итоговое дерево не изменено.</p>
+</article>
+</section>
+<p class="bottom">Показаны только групповые показатели. Воспроизведение моделей описано в README.</p></main><script>const $=id=>document.getElementById(id);
+const articles=Array.from(document.querySelectorAll('article'))
+function select(i){
+ articles.forEach((a,j)=>{a.hidden=i!==j;$('tabs').children[j].classList.toggle('on',i===j)})
+}
+articles.forEach((a,i)=>{const b=document.createElement('button');b.textContent=(i+1)+' · '+a.dataset.tab;b.onclick=()=>select(i);$('tabs').appendChild(b)})
+select(0)
+</script></body></html>
