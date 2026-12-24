@@ -17,3 +17,11 @@
 !diagnostics.html
 !DIAGNOSTICS.md
 !run_diagnostics.py
+
+!FIVE.md
+!FIVE_METHODS.md
+!FIVE_RULES.md
+!run_five.py
+!five.html
+!five_tables/
+!five_tables/*.csv
