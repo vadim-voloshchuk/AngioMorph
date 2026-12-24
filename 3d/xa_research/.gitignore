@@ -36,3 +36,11 @@
 !six_tables/
 !six_tables/*.csv
 !six_tables/*.md
+
+!SEVEN.md
+!SEVEN_RULES.md
+!SEVEN_METHODS.md
+!run_seven.py
+!seven.html
+!seven_tables/
+!seven_tables/*.csv
