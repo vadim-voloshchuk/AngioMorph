@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; img-src data:; style-src 'unsafe-inline'">
+<title>AngioMorph • Движение и форма</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#122c37;font:16px/1.53 "Segoe UI",sans-serif}main,header>div{max-width:1340px;margin:auto;padding:20px 4%}header{background:#102832;color:#f7fdff}header>div,.row,.toolbar,.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header a,.foot a{color:#92efe0}header b{font-size:19px;letter-spacing:.5px}header b span{color:#76e3cf}header nav{display:flex;flex-wrap:wrap;gap:15px;margin-left:auto}a{color:#006861;text-underline-offset:4px}h1{font-size:clamp(28px,3vw,42px);line-height:1.13;margin:14px 0;letter-spacing:-.03em}p{margin:9px 0 15px}h2{font-size:24px;line-height:1.25;margin:1.2em 0 .45em}h3{margin:1.2em 0 .5em;font-size:18px}small,.hint{color:#536b74;font-size:14px}.kicker{color:#087369;text-transform:uppercase;letter-spacing:1.4px;font-weight:650;font-size:12px}.stage{background:#0b1c25;border-radius:16px;overflow:hidden;color:#f1fcff;box-shadow:0 10px 24px #1e415215}.toolbar,.foot{background:#153540;padding:12px 20px;font-size:14px}.toolbar{gap:16px}.foot{color:#c1d9e2}.toolbar label{display:flex;flex-wrap:wrap;gap:7px;align-items:center}select,button{font:inherit;cursor:pointer;color:inherit;background:#204651;border:1px solid #46717b;border-radius:8px;padding:7px 11px}button:hover,select:hover{border-color:#64e0c9}button:focus-visible,select:focus-visible{outline:2px solid #f7b264}option{color:#f9ffff;background:#163742}#play{background:#70e1c9;border:none;color:#12333c;min-width:100px;font-weight:600}input{accent-color:#70e1c9}#phase{flex:1;min-width:110px}.viz{display:grid;grid-template-columns: minmax(0,1fr) min(26vw,265px);padding:10px;gap:8px}.main,.side{position:relative}canvas{display:block;width:100%;height:100%}#cloud{position:absolute;touch-action:none;cursor:grab}#cloud:active{cursor:grabbing}.main{min-height:320px;background:radial-gradient(ellipse at center,#153340,#0b1c25 75%)}.side{background:#0b202b;border-radius:8px;margin:3px;overflow:hidden}.tag,.legend,.status{position:absolute;pointer-events:none;left:13px;font-size:13px;color:#d6e5ec}.tag,.status{top:10px}.tag{background:#0b1c25bf;border-radius:5px;padding:2px 6px}.legend{bottom:8px}.legend span{background:linear-gradient(to right,#64e3d1,#ffc069);display:inline-block;width:90px;height:7px;border-radius:4px;margin:0 10px}.label{color:#80ead8}.flat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:22px 0}.flat div,article,.card{background:white;border:1px solid #d5e0e4;border-radius:13px;padding:16px 21px}.flat span{font-size:13px;font-weight:600;color:#4f6976}.flat b{display:block;color:#07695e;font-variant-numeric:tabular-nums;font-size:26px}.flat p{font-size:14px;margin:0}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#e2ebec;color:#204251;border:1px solid #bfd2d7;font-weight:600}.tabs button.on{background:#0c615a;color:white;border-color:#0c615a}article{padding:21px 26px}article h2{margin-top:0}article p{max-width:98ch}article strong{color:#00625b}article p:first-of-type{font-size:18px}.table{overflow-x:auto;border-radius:8px;border:1px solid #dfebed;margin:11px 0 19px}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}thead,th{background:#e6f0f0;color:#26505b}td,th{padding:7px 12px;text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}tr:nth-child(even){background:#f4f8f8}tr:hover{background:#dcf4ef}.bottom{border-top:1px solid #c1d1d6;margin-top:27px;padding:17px 0;font-size:14px}.bottom a{display:inline-block;margin:0 12px 5px 0}details{margin-top:12px}summary{cursor:pointer;color:#00665f;font-weight:600}#problem{color:#ffcca3}#model{max-width:100%}
+@media(max-width:750px){body{font-size:15px}.flat{grid-template-columns:1fr;gap:7px}.viz{grid-template-columns:1fr}.side{display:inline-block;width:48%}.main{min-height:340px}.toolbar,.foot{gap:9px;padding:11px}.tabs{font-size:14px}article{padding:15px}.toolbar label{max-width:100%}header nav{margin-left:0}#stats{width:100%}.legend{font-size:11px}}
+@media print{header,.toolbar,.foot,.tabs,.stage{display:none}article[hidden]{display:block}article{break-before:page;border:0}table{font-size:11px}body{background:white}}
+</style></head>
+<body><header><div><b>Angio<span>Morph</span> &nbsp; / &nbsp; XA</b><nav><a href="REPORT.md">Текст отчёта</a><a href="metrics.json">Сводные данные</a></nav></div></header><main><h1>Проверка 3D-реконструкции</h1><p>6 исследований · 17 серий · 7 направлений. Экспериментальная работа без клинической интерпретации.</p><section id="results"><h2>Где есть измеримый выигрыш</h2>
+<div class="flat"><div><span>Оси · отложенный вид</span><b>0,0751 → 0,0826</b><p>F1 при допуске 2 пикселя. Выше в 11 из 15 разбиений.</p></div><div><span>Совмещение · повтор цикла</span><b>0,3909 → 0,5364</b><p>Медиана Dice по сериям. Контроль внутри ракурса.</p></div><div><span>Устойчивые тонкие связи</span><b>0 из 65</b><p>Для исходных осей. На осях после уточнения также 0 из 99.</p></div></div>
+<p>Разные секции используют разные представления и критерии. В проверке переноса каждое из пяти исследований даёт три разбиения. Для шестого есть только пара, поэтому независимой оценки с другого ракурса нет.</p>
+<nav class="tabs" id="tabs"></nav>
+<article data-tab="Камеры"><h2>1. Совместное уточнение камер и осей</h2>
+<p><strong>F1 осей при допуске 2 пикселя вырос с 0,07511 до 0,08255.</strong> Улучшение видно в 11 из 15 разбиений и в трёх из пяти исследований. Полнота выросла, точность снизилась. Абсолютное совпадение остаётся низким.</p>
+<p>Для двух входных масок сопоставляем фрагменты скелетов вдоль эпиполярных линий и восстанавливаем точки триангуляцией. Далее поочерёдно или совместно уточняем относительный сдвиг детекторов и положение точек методом Гаусса — Ньютона с ограничениями. Сдвиг третьей камеры в этой проверке фиксирован.</p>
+<h3>Отклонение на входах и перенос на третий вид</h3><div class="table"><table><thead><tr><th>Вариант</th><th>Вход, px₅₁₂</th><th>F1 · 2 px</th><th>F1 · 5 px</th><th>Точность</th><th>Полнота</th><th>Лучше из 15</th></tr></thead><tbody>
+<tr><td>initial</td><td>0,50354</td><td>0,07511</td><td>0,17838</td><td>0,11768</td><td>0,05816</td><td>0</td></tr>
+<tr><td>camera</td><td>0,50314</td><td>0,07511</td><td>0,17838</td><td>0,11768</td><td>0,05816</td><td>0</td></tr>
+<tr><td>points</td><td>0,34841</td><td>0,07598</td><td>0,17928</td><td>0,11830</td><td>0,05900</td><td>10</td></tr>
+<tr><td>joint</td><td>0,34789</td><td>0,07598</td><td>0,17928</td><td>0,11837</td><td>0,05898</td><td>10</td></tr>
+<tr><td>warm</td><td>0,34774</td><td>0,07615</td><td>0,17922</td><td>0,11861</td><td>0,05911</td><td>11</td></tr>
+<tr><td>profile</td><td>0,49890</td><td>0,08157</td><td>0,19304</td><td>0,10852</td><td>0,06698</td><td>10</td></tr>
+<tr><td>profile_joint</td><td>0,35324</td><td>0,08219</td><td>0,19417</td><td>0,10879</td><td>0,06745</td><td>11</td></tr>
+<tr><td>profile_warm</td><td>0,35294</td><td>0,08255</td><td>0,19439</td><td>0,10933</td><td>0,06788</td><td>11</td></tr>
+</tbody></table></div>
+<p>profile использует начальную калибровку по нескольким кадрам, warm сначала корректирует сдвиг, затем решает совместную задачу. Наибольший вклад дала инициализация. При исключении по одному исследованию выигрыш profile_warm по F1 остаётся от 0,00541 до 0,01016. На фантоме ошибка глубины снизилась с 1,25 до 0,605 условной единицы, при известных соответствиях до 0,115. Истинная глубина в сериях неизвестна.</p>
+</article>
+<article data-tab="Контраст"><h2>2. Перенос контраста и проверка направления</h2>
+<p><strong>При пятикадровом пропуске ошибка снизилась с 0,03468 до 0,03085.</strong> При трёхкадровом преимущество мало и наблюдается лишь в двух из шести исследований. При замене питающего участка на другой гамма-модель даёт практически ту же ошибку.</p>
+<p>Сигнал дочернего участка моделируем сдвигом фона и свёрткой входного сигнала с причинным ядром на задержках 0–5 кадров. Проверены чистая задержка, гамма-дисперсия, смеси и локальная интерполяция. Коэффициент усиления описывает относительное затемнение. Из него нельзя вычислить расход.</p>
+<p>Из 205 пар «связь и вид» 22 прошли отбор, это 15 разных рёбер. На основном тесте скрыты 171 блок и 456 наблюдавшихся значений дочернего сигнала. MAE усредняем по точкам связи, затем по связям и исследованиям. Чем меньше, тем лучше. Параметры смеси adaptive выбираются с внутренним скрытием блоков. Вариант добавлен после первых сравнений.</p>
+<h3>Средняя абсолютная ошибка относительного сигнала</h3><div class="table"><table><thead><tr><th>Тест</th><th>Модель</th><th>Связи × виды</th><th>Блоки</th><th>Отсчёты</th><th>MAE</th></tr></thead><tbody>
+<tr><td>primary</td><td>adaptive</td><td>22</td><td>171</td><td>456</td><td>0,02662</td></tr>
+<tr><td>primary</td><td>delay</td><td>22</td><td>171</td><td>456</td><td>0,03202</td></tr>
+<tr><td>primary</td><td>gamma</td><td>22</td><td>171</td><td>456</td><td>0,03098</td></tr>
+<tr><td>primary</td><td>local</td><td>22</td><td>171</td><td>456</td><td>0,02679</td></tr>
+<tr><td>primary</td><td>mixture</td><td>22</td><td>171</td><td>456</td><td>0,03187</td></tr>
+<tr><td>no_bridge</td><td>adaptive</td><td>14</td><td>100</td><td>270</td><td>0,03154</td></tr>
+<tr><td>no_bridge</td><td>delay</td><td>14</td><td>100</td><td>270</td><td>0,03886</td></tr>
+<tr><td>no_bridge</td><td>gamma</td><td>14</td><td>100</td><td>270</td><td>0,03653</td></tr>
+<tr><td>no_bridge</td><td>local</td><td>14</td><td>100</td><td>270</td><td>0,03110</td></tr>
+<tr><td>no_bridge</td><td>mixture</td><td>14</td><td>100</td><td>270</td><td>0,03664</td></tr>
+<tr><td>long</td><td>adaptive</td><td>22</td><td>119</td><td>460</td><td>0,03085</td></tr>
+<tr><td>long</td><td>delay</td><td>22</td><td>119</td><td>460</td><td>0,03305</td></tr>
+<tr><td>long</td><td>gamma</td><td>22</td><td>119</td><td>460</td><td>0,03299</td></tr>
+<tr><td>long</td><td>local</td><td>22</td><td>119</td><td>460</td><td>0,03468</td></tr>
+<tr><td>long</td><td>mixture</td><td>22</td><td>119</td><td>460</td><td>0,03374</td></tr>
+</tbody></table></div>
+<p>primary скрывает три кадра, long пять. В no_bridge запрещено заполнять пропуски в родительской кривой. Состав доступных отсчётов меняется, в последнем варианте интерполяция local лучше смеси.</p>
+<h3>Одинаковые скрытые точки внутри каждого сравнения</h3><div class="table"><table><thead><tr><th>Контроль</th><th>Модель</th><th>Точки</th><th>Исходная MAE</th><th>Контрольная MAE</th><th>Лучше из 6</th></tr></thead><tbody>
+<tr><td>alternative</td><td>local</td><td>340</td><td>0,02704</td><td>0,02704</td><td>0</td></tr>
+<tr><td>alternative</td><td>gamma</td><td>340</td><td>0,02993</td><td>0,02989</td><td>4</td></tr>
+<tr><td>alternative</td><td>adaptive</td><td>340</td><td>0,02582</td><td>0,02612</td><td>3</td></tr>
+<tr><td>delayed</td><td>local</td><td>343</td><td>0,02911</td><td>0,02911</td><td>0</td></tr>
+<tr><td>delayed</td><td>gamma</td><td>343</td><td>0,03619</td><td>0,03924</td><td>4</td></tr>
+<tr><td>delayed</td><td>adaptive</td><td>343</td><td>0,03051</td><td>0,03036</td><td>4</td></tr>
+</tbody></table></div>
+<p>alternative подменяет родителя участком того же вида с похожей видимостью, delayed задерживает его на четыре кадра. На фантоме ошибка задержки равна 0,089 кадра без шума и 0,297 с пульсациями и дрейфом. В реальных сериях ни одно разветвление не позволило проверить обе дочерние ветви одновременно. Скорости, направление потока и топология не установлены.</p>
+</article>
+<article data-tab="Связи"><h2>3. Восстановление пропусков между фрагментами</h2>
+<p><strong>Из 65 различных тонких соединений ни одно устойчиво не подтвердилось.</strong> При повторе на осях после многокадровой калибровки результат составил 0 из 99. Наборы могут пересекаться. Отсутствие поддержки по этому правилу не доказывает отсутствия сосуда.</p>
+<p>base сохраняет исходные фрагменты. near соединяет близкие концы. mask проверяет обе входные маски и оси. tangent дополнительно проверяет касательные, соотношение радиусов и конкурирующие варианты. selective фильтрует исходные фрагменты. Для новых связей исключаем циклы. На фантоме near создал ложную перемычку, tangent сохранил оба настоящих соединения и отбросил ложное.</p>
+<h3>Исходная триангуляция</h3><div class="table"><table><thead><tr><th>Метод</th><th>Фрагменты</th><th>Связи</th><th>Тонкие связи</th><th>Устойчивые</th><th>F1 осей</th><th>Покрытие тонких</th></tr></thead><tbody>
+<tr><td>base</td><td>907</td><td>0</td><td>0</td><td>0</td><td>0,07481</td><td>0,05126</td></tr>
+<tr><td>near</td><td>907</td><td>297</td><td>60</td><td>0</td><td>0,07887</td><td>0,05533</td></tr>
+<tr><td>mask</td><td>907</td><td>171</td><td>20</td><td>0</td><td>0,07727</td><td>0,05385</td></tr>
+<tr><td>tangent</td><td>907</td><td>84</td><td>8</td><td>0</td><td>0,07584</td><td>0,05201</td></tr>
+<tr><td>selective</td><td>906</td><td>84</td><td>8</td><td>0</td><td>0,07556</td><td>0,05201</td></tr>
+</tbody></table></div>
+<h3>Повтор на осях profile_warm</h3><div class="table"><table><thead><tr><th>Метод</th><th>Фрагменты</th><th>Связи</th><th>Тонкие связи</th><th>Устойчивые</th><th>F1 осей</th><th>Покрытие тонких</th></tr></thead><tbody>
+<tr><td>base</td><td>870</td><td>0</td><td>0</td><td>0</td><td>0,07376</td><td>0,04944</td></tr>
+<tr><td>near</td><td>870</td><td>286</td><td>90</td><td>0</td><td>0,07718</td><td>0,05309</td></tr>
+<tr><td>mask</td><td>870</td><td>178</td><td>32</td><td>0</td><td>0,07675</td><td>0,05172</td></tr>
+<tr><td>tangent</td><td>870</td><td>78</td><td>13</td><td>0</td><td>0,07470</td><td>0,05050</td></tr>
+<tr><td>selective</td><td>870</td><td>78</td><td>13</td><td>0</td><td>0,07470</td><td>0,05050</td></tr>
+</tbody></table></div>
+<p>Уточнённые оси пересчитаны с шагом 0,18 условной единицы. Радиус оценён по меньшей видимой полуширине на двух входах. Это меняет выборку точек относительно раздела 1. Вариант near повысил покрытие, но его связи оставлены гипотезами. Из 257 исходных и 409 повторно построенных тонких фрагментов устойчивый критерий также не прошёл ни один.</p>
+</article>
+<article data-tab="4D"><h2>4. Движение одних и тех же точек в 3D</h2>
+<p><strong>Статическая модель дала лучший средний Dice на всех 173 кадрах.</strong> Удаление медленной части и периодическое сглаживание уменьшили резкие изменения движения, но преимущества перед статикой по переносу нет.</p>
+<p>Для каждой из 16 входных пар взяты 7 000 точек одной компоненты и 12 фаз. Двунаправленный оптический поток в двух проекциях переводится в 3D через производные проекций с пространственным сглаживанием. Для всех вариантов проекция точки расширена одним и тем же диском радиуса два пикселя. Фазу контрольного кадра задаёт ранее оценённый ритм его серии.</p>
+<h3>Общие точки и фиксированные камеры</h3><div class="table"><table><thead><tr><th>Поле</th><th>Dice</th><th>F1 осей</th><th>Медиана второй разности</th><th>Растяжение p95</th></tr></thead><tbody>
+<tr><td>global</td><td>0,23408</td><td>0,16445</td><td>2,12032</td><td>1,00724</td></tr>
+<tr><td>local</td><td>0,23404</td><td>0,16600</td><td>4,17001</td><td>1,13982</td></tr>
+<tr><td>periodic</td><td>0,23560</td><td>0,16705</td><td>1,61569</td><td>1,11061</td></tr>
+<tr><td>cardiac</td><td>0,23668</td><td>0,16748</td><td>1,34999</td><td>1,11035</td></tr>
+<tr><td>static</td><td>0,23755</td><td>0,16797</td><td>0,00000</td><td>1,00000</td></tr>
+<tr><td>integrated</td><td>0,23323</td><td>0,16461</td><td>2,72927</td><td>1,00802</td></tr>
+</tbody></table></div>
+<p>global и integrated переносят общий сдвиг. local уточняет движение по окрестности. periodic ограничивает его двумя гармониками, cardiac дополнительно вычитает оценку дрейфа. Вторая разность измеряется на соседних фазах, без перевода в физическое ускорение. На синтетике среднеквадратичная ошибка 3D-смещения после сглаживания уменьшилась с 0,166 до 0,113 условной единицы.</p>
+<h3>Прогноз фазы по остальным полям</h3><div class="table"><table><thead><tr><th>Метод</th><th>Кадры</th><th>Dice</th><th>F1 осей</th><th>Изменение Dice</th><th>Лучше из 15</th></tr></thead><tbody>
+<tr><td>static</td><td>173</td><td>0,23755</td><td>0,16797</td><td>0,00000</td><td>0</td></tr>
+<tr><td>nearest</td><td>173</td><td>0,23308</td><td>0,16451</td><td>-0,00447</td><td>5</td></tr>
+<tr><td>linear</td><td>173</td><td>0,23695</td><td>0,16717</td><td>-0,00060</td><td>8</td></tr>
+<tr><td>h1</td><td>173</td><td>0,23625</td><td>0,16650</td><td>-0,00130</td><td>7</td></tr>
+<tr><td>h2</td><td>173</td><td>0,23501</td><td>0,16751</td><td>-0,00254</td><td>7</td></tr>
+<tr><td>h3</td><td>173</td><td>0,23743</td><td>0,16743</td><td>-0,00012</td><td>7</td></tr>
+<tr><td>h2_reg</td><td>173</td><td>0,23548</td><td>0,16511</td><td>-0,00207</td><td>7</td></tr>
+<tr><td>h3_reg</td><td>173</td><td>0,23618</td><td>0,16695</td><td>-0,00137</td><td>7</td></tr>
+</tbody></table></div>
+<p>Из временной регрессии удаляли саму фазу и строки, повторяющие любой из её двух входных кадров. Проверены ближайшая фаза, линейная интерполяция и 1–3 гармоники с разной регуляризацией. В 31 оценке использовался хотя бы один базовый кадр. На остальных 142 первая гармоника дала 0,23958 против 0,23741 у статики, рост только на 6 разбиениях. Оценки ритма и общего сдвига используют полный ряд.</p>
+</article>
+<article data-tab="Дрейф"><h2>5. Разделение медленного смещения и пульсации</h2>
+<p><strong>На 263 парах соседних циклов медиана Dice по сериям выросла с 0,39088 до 0,53637.</strong> Для соседних кадров лучшим оказался прямо накопленный сдвиг. Это тест согласования внутри одной проекции.</p>
+<p>По межкадровым смещениям и соответствиям на повторе цикла подбираем медленный кусочно-линейный тренд и три гармоники фазы с робастным перевзвешиванием. Вариант wave использует заданную частоту 0,26 Гц. Независимого дыхательного сигнала нет. Медленное смещение может включать движение стола, камеры и накопленную ошибку.</p>
+<h3>Медианы Dice по сериям</h3><div class="table"><table><thead><tr><th>Модель</th><th>Соседние · 483</th><th>Через два кадра · 441</th><th>Повтор · 263</th><th>Лучше на повторе из 16</th></tr></thead><tbody>
+<tr><td>zero</td><td>0,55999</td><td>0,41464</td><td>0,39088</td><td>0</td></tr>
+<tr><td>previous</td><td>0,55548</td><td>0,41876</td><td>0,46698</td><td>14</td></tr>
+<tr><td>direct</td><td>0,59504</td><td>0,47873</td><td>0,52472</td><td>16</td></tr>
+<tr><td>pulse</td><td>0,58434</td><td>0,47802</td><td>0,38523</td><td>7</td></tr>
+<tr><td>slow</td><td>0,55433</td><td>0,41513</td><td>0,53637</td><td>16</td></tr>
+<tr><td>joint_slow</td><td>0,55433</td><td>0,41513</td><td>0,53637</td><td>16</td></tr>
+<tr><td>joint</td><td>0,59312</td><td>0,46836</td><td>0,53260</td><td>16</td></tr>
+<tr><td>wave</td><td>0,58957</td><td>0,46515</td><td>0,50642</td><td>16</td></tr>
+<tr><td>combined</td><td>0,58992</td><td>0,47169</td><td>0,47942</td><td>14</td></tr>
+</tbody></table></div>
+<p>Первые два столбца оценивают 17 серий. Для повтора в 16 сериях берётся ближайший кадр через цикл при расхождении до 0,055 цикла. Сначала считается медиана внутри серии. previous соответствует прежней поправке, direct суммирует приращения, joint_slow оставляет только медленную часть совместного решения, combined добавляет пульсацию к прежней поправке. Состав пар отличается от прежнего отчёта.</p>
+</article>
+<article data-tab="Контроль"><h2>6. Независимый ракурс и эффект регистрации</h2>
+<p><strong>Локальная регистрация повысила общий F1 с 0,07584 до 0,10007.</strong> Одновременно выросла доля совпадений у намеренно сдвинутых траекторий. Регистрация меняет положение проекции и использует дополнительные изображения.</p>
+<h3>Контроль для варианта tangent</h3><div class="table"><table><thead><tr><th>Регистрация</th><th>Точность</th><th>F1 осей</th><th>Покрытие тонких</th></tr></thead><tbody>
+<tr><td>blind</td><td>0,11186</td><td>0,07584</td><td>0,05201</td></tr>
+<tr><td>far_nominal</td><td>0,13120</td><td>0,09170</td><td>0,06452</td></tr>
+<tr><td>local_nominal</td><td>0,14101</td><td>0,10007</td><td>0,06817</td></tr>
+</tbody></table></div>
+<p>blind использует номинальную камеру. far_nominal использует удалённые кадры третьего ракурса, local_nominal соседние кадры другой чётности. Поправки перенесены с прежнего объёмного расчёта. В двух последних строках контрольная серия участвует в регистрации.</p>
+<h3>Покадровые совпадения · частоты в долях</h3><div class="table"><table><thead><tr><th>Серия</th><th>Объект</th><th>Проверки</th><th>Попадания</th><th>Доля</th><th>Контроль</th><th>Устойчивые</th></tr></thead><tbody>
+<tr><td>blind</td><td>original</td><td>2904</td><td>29</td><td>0,00999</td><td>0,00818</td><td>0</td></tr>
+<tr><td>blind</td><td>link</td><td>813</td><td>11</td><td>0,01353</td><td>0,01076</td><td>0</td></tr>
+<tr><td>far_nominal</td><td>original</td><td>2904</td><td>42</td><td>0,01446</td><td>0,00999</td><td>0</td></tr>
+<tr><td>far_nominal</td><td>link</td><td>813</td><td>8</td><td>0,00984</td><td>0,01630</td><td>0</td></tr>
+<tr><td>local_nominal</td><td>original</td><td>2904</td><td>36</td><td>0,01240</td><td>0,01231</td><td>0</td></tr>
+<tr><td>local_nominal</td><td>link</td><td>813</td><td>14</td><td>0,01722</td><td>0,01630</td><td>0</td></tr>
+</tbody></table></div>
+<p>Для original оцениваем исходные тонкие фрагменты, для link новые соединения. Требуется совпадение ≥60% оцениваемых точек с тонкой осью при допуске два исходных пикселя и угле ≤35°, затем успех минимум на половине кадров. Контроль сдвигает траекторию в четырёх направлениях на восемь пикселей при ширине 512. После локальной поправки частоты попаданий связей и контроля различаются лишь на 0,09 процентного пункта.</p>
+</article>
+<article data-tab="Сетка"><h2>7. Удвоение разрешения и экспорт поверхности</h2>
+<p><strong>Шесть поверхностей содержат в сумме 46 847 740 треугольников.</strong> В сетке 2400³ заняты 53 733 893 дочерние ячейки. При переходе с шага 0,18 на 0,09 расчётной единицы изменение объёма в каждом исследовании меньше 0,15%.</p>
+<p>Для каждого родительского центра вычислена верхняя граница смещения его восьми дочерних центров на детекторе. Она меньше одного пикселя для всех проверенных камер. Отбор по расширенным маскам сокращает область поиска. Затем тестируется каждый дочерний центр по исходным маскам. На синтетической сетке все 74 088 решений совпали с прямым расчётом.</p>
+<h3>Стабильность при смене шага</h3><div class="table"><table><thead><tr><th>Показатель</th><th>Среднее</th><th>Минимум</th><th>Максимум</th></tr></thead><tbody>
+<tr><td>volume_ratio</td><td>1,00031</td><td>0,99939</td><td>1,00148</td></tr>
+<tr><td>dice_hard</td><td>0,91348</td><td>0,89577</td><td>0,93106</td></tr>
+<tr><td>dice_half</td><td>0,92386</td><td>0,90796</td><td>0,93812</td></tr>
+<tr><td>dice_any</td><td>0,89163</td><td>0,86659</td><td>0,91488</td></tr>
+<tr><td>margin</td><td>0,45657</td><td>0,37982</td><td>0,68274</td></tr>
+</tbody></table></div>
+<p>volume_ratio — отношение объёмов, margin — граница смещения в пикселях. dice_hard сравнивает мелкую сетку с исходной грубой. dice_half и dice_any показывают потерю при обратном укрупнении с порогами четыре и одна занятая дочерняя ячейка из восьми соответственно. Эти величины описывают согласованность дискретизаций.</p>
+<p>Блочный Marching Cubes объединяет общие вершины по точным индексам. В неоднозначных ячейках связность выбирается при пороге 0,5001, вершины возвращаются на середины рёбер. Проверены индексы и парность рёбер. Использованы все доступные входные маски. Настоящее пространственное разрешение, масштаб в миллиметрах и анатомическая правильность поверхности по этой проверке неизвестны.</p>
+</article>
+</section>
+<p class="bottom">Доступны только групповые показатели. Воспроизведение моделей описано в README.</p></main><script>const $=id=>document.getElementById(id);
+const articles=Array.from(document.querySelectorAll('article'))
+function select(i){
+ articles.forEach((a,j)=>{a.hidden=i!==j;$('tabs').children[j].classList.toggle('on',i===j)})
+}
+articles.forEach((a,i)=>{const b=document.createElement('button');b.textContent=(i+1)+' · '+a.dataset.tab;b.onclick=()=>select(i);$('tabs').appendChild(b)})
+select(0)
+</script></body></html>

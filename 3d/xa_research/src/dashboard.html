@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' file:; img-src data:; style-src 'unsafe-inline'">
+<title>AngioMorph • Движение и форма</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#122c37;font:16px/1.53 "Segoe UI",sans-serif}main,header>div{max-width:1340px;margin:auto;padding:20px 4%}header{background:#102832;color:#f7fdff}header>div,.row,.toolbar,.foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header a,.foot a{color:#92efe0}header b{font-size:19px;letter-spacing:.5px}header b span{color:#76e3cf}header nav{display:flex;flex-wrap:wrap;gap:15px;margin-left:auto}a{color:#006861;text-underline-offset:4px}h1{font-size:clamp(28px,3vw,42px);line-height:1.13;margin:14px 0;letter-spacing:-.03em}p{margin:9px 0 15px}h2{font-size:24px;line-height:1.25;margin:1.2em 0 .45em}h3{margin:1.2em 0 .5em;font-size:18px}small,.hint{color:#536b74;font-size:14px}.kicker{color:#087369;text-transform:uppercase;letter-spacing:1.4px;font-weight:650;font-size:12px}.stage{background:#0b1c25;border-radius:16px;overflow:hidden;color:#f1fcff;box-shadow:0 10px 24px #1e415215}.toolbar,.foot{background:#153540;padding:12px 20px;font-size:14px}.toolbar{gap:16px}.foot{color:#c1d9e2}.toolbar label{display:flex;flex-wrap:wrap;gap:7px;align-items:center}select,button{font:inherit;cursor:pointer;color:inherit;background:#204651;border:1px solid #46717b;border-radius:8px;padding:7px 11px}button:hover,select:hover{border-color:#64e0c9}button:focus-visible,select:focus-visible{outline:2px solid #f7b264}option{color:#f9ffff;background:#163742}#play{background:#70e1c9;border:none;color:#12333c;min-width:100px;font-weight:600}input{accent-color:#70e1c9}#phase{flex:1;min-width:110px}.viz{display:grid;grid-template-columns: minmax(0,1fr) min(26vw,265px);padding:10px;gap:8px}.main,.side{position:relative}canvas{display:block;width:100%;height:100%}#cloud{position:absolute;touch-action:none;cursor:grab}#cloud:active{cursor:grabbing}.main{min-height:320px;background:radial-gradient(ellipse at center,#153340,#0b1c25 75%)}.side{background:#0b202b;border-radius:8px;margin:3px;overflow:hidden}.tag,.legend,.status{position:absolute;pointer-events:none;left:13px;font-size:13px;color:#d6e5ec}.tag,.status{top:10px}.tag{background:#0b1c25bf;border-radius:5px;padding:2px 6px}.legend{bottom:8px}.legend span{background:linear-gradient(to right,#64e3d1,#ffc069);display:inline-block;width:90px;height:7px;border-radius:4px;margin:0 10px}.label{color:#80ead8}.flat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:22px 0}.flat div,article,.card{background:white;border:1px solid #d5e0e4;border-radius:13px;padding:16px 21px}.flat span{font-size:13px;font-weight:600;color:#4f6976}.flat b{display:block;color:#07695e;font-variant-numeric:tabular-nums;font-size:26px}.flat p{font-size:14px;margin:0}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#e2ebec;color:#204251;border:1px solid #bfd2d7;font-weight:600}.tabs button.on{background:#0c615a;color:white;border-color:#0c615a}article{padding:21px 26px}article h2{margin-top:0}article p{max-width:98ch}article strong{color:#00625b}article p:first-of-type{font-size:18px}.table{overflow-x:auto;border-radius:8px;border:1px solid #dfebed;margin:11px 0 19px}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}thead,th{background:#e6f0f0;color:#26505b}td,th{padding:7px 12px;text-align:right;white-space:nowrap}td:first-child,th:first-child{text-align:left}tr:nth-child(even){background:#f4f8f8}tr:hover{background:#dcf4ef}.bottom{border-top:1px solid #c1d1d6;margin-top:27px;padding:17px 0;font-size:14px}.bottom a{display:inline-block;margin:0 12px 5px 0}details{margin-top:12px}summary{cursor:pointer;color:#00665f;font-weight:600}#problem{color:#ffcca3}#model{max-width:100%}
+@media(max-width:750px){body{font-size:15px}.flat{grid-template-columns:1fr;gap:7px}.viz{grid-template-columns:1fr}.side{display:inline-block;width:48%}.main{min-height:340px}.toolbar,.foot{gap:9px;padding:11px}.tabs{font-size:14px}article{padding:15px}.toolbar label{max-width:100%}header nav{margin-left:0}#stats{width:100%}.legend{font-size:11px}}
+@media print{header,.toolbar,.foot,.tabs,.stage{display:none}article[hidden]{display:block}article{break-before:page;border:0}table{font-size:11px}body{background:white}}
+</style></head>
+<body><header><div><b>Angio<span>Morph</span> &nbsp; / &nbsp; XA</b><nav><a href="#results">Семь проверок</a><a href="../calibration/index.html">Поверхности 3D</a><a href="../sync/index.html">Фазы</a><a href="../index.html">Архив P5</a></nav></div></header>
+<main><div class="kicker">Экспериментальная реконструкция &nbsp; · &nbsp; 6 исследований &nbsp; · &nbsp; 17 серий</div>
+<h1>Что меняется при движении сосудов</h1>
+<p>Выберите пару ракурсов и фазу. Слева одна и та же группа точек в 3D, справа её проекции <span style="color:#a75300">оранжевым</span> на входных масках. Обе маски участвуют в расчёте движения.</p>
+<div class="stage">
+<div class="toolbar"><label>Пара <select id="pairs"></select></label><label>Движение <select id="model"><option value="cardiac">Периодическое без дрейфа</option><option value="periodic">Две гармоники</option><option value="local">Локальное поле</option><option value="global">Общий сдвиг</option><option value="integrated">Накопленный сдвиг</option><option value="static">Статика</option></select></label>
+<label><input type="checkbox" id="ghost">Контур исходных точек</label><button id="reset">Сбросить вид</button></div>
+<div class="viz"><div class="main"><canvas id="cloud" aria-label="Облако 3D"></canvas><div class="status" id="stats"></div><div class="legend">Смещение от базы &nbsp; 0<span></span>12+ усл. ед.</div></div>
+<div><div class="side"><canvas width="380" height="380" id="a"></canvas><div id="lab0" class="tag"></div></div><div class="side"><canvas width="380" height="380" id="b"></canvas><div id="lab1" class="tag"></div></div></div></div>
+<div class="foot"><button id="play">Пуск</button><span id="position">Фаза 1 / 12</span><input type="range" min="0" max="11" step="1" value="0" id="phase" aria-label="Фаза"><span id="problem"></span><a id="download" href="#">NPZ пары</a><a id="ply" href="#">PLY исследования</a></div>
+</div>
+<p class="hint">Поворот мышью или пальцем, масштаб колесом. Показаны 12 дискретных состояний модели. Скорость воспроизведения условная. Цвет отражает длину смещения. Файл PLY рассчитан отдельно по всем доступным ракурсам. Для исследования, без диагностического применения.</p>
+<section id="results"><h2>Где есть измеримый выигрыш</h2>
+<div class="flat"><div><span>Оси · отложенный вид</span><b>0,0751 → 0,0826</b><p>F1 при допуске 2 пикселя. Выше в 11 из 15 разбиений.</p></div><div><span>Совмещение · повтор цикла</span><b>0,3909 → 0,5364</b><p>Медиана Dice по сериям. Контроль внутри ракурса.</p></div><div><span>Устойчивые тонкие связи</span><b>0 из 65</b><p>Для исходных осей. На осях после уточнения также 0 из 99.</p></div></div>
+<p>Разные секции используют разные представления и критерии. В проверке переноса каждое из пяти исследований даёт три разбиения. Для шестого есть только пара, поэтому независимой оценки с другого ракурса нет.</p>
+<nav class="tabs" id="tabs"></nav>
+<!--ARTICLES-->
+</section>
+<div class="bottom"><a href="REPORT.md">Полный отчёт и источники</a><a href="out/joint/README.md">Камеры</a><a href="out/bolus/README.md">Физика сигнала</a><a href="out/branch/README.md">Кандидаты</a><a href="out/four_refine/README.md">Исключение фаз</a><a href="out/branch/assisted/README.md">Сдвиги</a><a href="out/level_export/index.html">Сетки 2400³</a><a href="../METHODS_RU.md">Ранние эксперименты</a><p>Хранить локально вместе с папкой out. Просмотрщик читает производные медицинские данные. Не публикуйте его вместе с данными.</p></div>
+</main>
+<script>
+const $=id=>document.getElementById(id), cloud=$('cloud'), ctx=cloud.getContext('2d')
+let yaw=-.32,pitch=.12,zoom=1,pressed=null,active=null,ready=false,playing=null
+const articles=Array.from(document.querySelectorAll('article'))
+function select(i){
+ articles.forEach((a,j)=>{a.hidden=i!==j;$('tabs').children[j].classList.toggle('on',i===j)})
+}
+articles.forEach((a,i)=>{const b=document.createElement('button');b.textContent=(i+1)+' · '+a.dataset.tab;b.onclick=()=>select(i);$('tabs').appendChild(b)})
+select(0)
+const pairs=/*KEYS*/[]
+for(const key of pairs)$('pairs').add(new Option(key.replace('_',' · '),key))
+$('pairs').value=pairs[0]
+function unpack(b,T){let u=Uint8Array.from(atob(b),c=>c.charCodeAt(0));return new T(u.buffer)}
+function stop(){if(playing)clearInterval(playing);playing=null;$('play').textContent='Пуск'}
+function reset(){yaw=-.32;pitch=.12;zoom=1;draw()}
+async function loadModel(data){
+ if(data.key!==$('pairs').value)return
+ data.xyz=unpack(data.xyz,Float32Array)
+ for(let m in data.modes)data.modes[m]=unpack(data.modes[m],Int16Array)
+ await Promise.all(Object.keys(data.masks).map(async k=>{let img=new Image();img.src='data:image/png;base64,'+data.masks[k];await img.decode();data.masks[k]=img}))
+ if(data.key!==$('pairs').value)return
+ active=data;ready=true;$('problem').textContent=''
+ $('download').href='out/four/'+data.key+'/motion.npz'
+ $('ply').href='out/level_export/'+data.key.split('_')[0]+'.ply'
+ reset()
+}
+function change(){
+ stop();ready=false;active=null;$('problem').textContent='Загрузка…'
+ const s=document.createElement('script');s.src='out/display/'+$('pairs').value+'.js'
+ s.onload=()=>s.remove();s.onerror=()=>{$('problem').textContent='Файл пары недоступен'};document.body.appendChild(s)
+}
+function draw(){
+ if(!ready)return
+ let t=Number($('phase').value),m=$('model').value,d=active.modes[m],x=active.xyz,N=active.count
+ const cw=cloud.clientWidth,ch=cloud.clientHeight,f=Math.min(devicePixelRatio,2)
+ const w=Math.round(cw*f),h=Math.round(ch*f);if(w!==cloud.width||h!==cloud.height){cloud.width=w;cloud.height=h}
+ ctx.clearRect(0,0,w,h)
+ const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),C=active.center,L=zoom*Math.min(w,h)*.445/active.radius
+ function point(a,b,c){a-=C[0];b-=C[1];c-=C[2];let z=-a*sy+c*cy;return [w/2+L*(a*cy+c*sy),h/2+L*(b*cp-z*sp),z*cp+b*sp]}
+ let arr=[],total=0
+ const sides=['a','b'].map((key,i)=>{
+   let A=$(key).getContext('2d'),k=active.views[i],j=active.ids[t][i]
+   A.globalAlpha=1;A.fillStyle='#0c2430';A.fillRect(0,0,380,380);A.globalCompositeOperation='screen';A.globalAlpha=.68
+   A.drawImage(active.masks[k+j],0,0,380,380);A.globalAlpha=.8;A.globalCompositeOperation='source-over';A.fillStyle='#ff8b38'
+   $('lab'+i).textContent=k+'  ·  кадр '+j+' (с 0)'
+   return A
+ })
+ const ghost=$('ghost').checked
+ ctx.fillStyle='#b8d0df45'
+ for(let i=0;i<3*N;i+=3){
+   let j=t*3*N+i,dx=d?d[j]/100:0,dy=d?d[j+1]/100:0,dz=d?d[j+2]/100:0
+   let a=x[i]+dx,b=x[i+1]+dy,c=x[i+2]+dz,r=Math.hypot(dx,dy,dz);total+=r
+   if(ghost){let [u,v]=point(x[i],x[i+1],x[i+2]);ctx.fillRect(u,v,1.3*f,1.3*f)}
+   arr.push([...point(a,b,c),Math.min(1,r/12)])
+   for(let k=0;k<2;k++){
+     let P=active.cameras[k],fn=p=>p[0]*a+p[1]*b+p[2]*c+p[3],g=fn(P[2]),mul=380/active.size
+     sides[k].fillRect((fn(P[0])/g+.5)*mul-.75,(fn(P[1])/g+.5)*mul-.75,1.5,1.5)
+   }
+ }
+ arr.sort((a,b)=>a[2]-b[2])
+ for(let [u,v,z,r] of arr){
+   const depth=Math.max(0,Math.min(1,.5+.48*z/active.radius)),light=.5+depth*.58
+   ctx.fillStyle='rgb('+Math.round((100+155*r)*light)+','+Math.round((226-34*r)*light)+','+Math.round((210-105*r)*light)+')'
+   ctx.beginPath();ctx.arc(u,v,Math.max(1,(1.15+1.15*depth)*f*Math.sqrt(zoom)),0,2*Math.PI);ctx.fill()
+ }
+ $('position').textContent='Фаза '+(t+1)+' / 12'
+ $('stats').textContent=N.toLocaleString('ru')+' точек  ·  среднее смещение '+(total/N).toFixed(2).replace('.',',')
+}
+cloud.onpointerdown=e=>{cloud.setPointerCapture(e.pointerId);pressed=[e.clientX,e.clientY]}
+cloud.onpointermove=e=>{if(pressed){yaw+=(e.clientX-pressed[0])*.009;pitch+=(e.clientY-pressed[1])*.009;pressed=[e.clientX,e.clientY];draw()}}
+cloud.onpointerup=cloud.onpointercancel=()=>pressed=null
+cloud.onwheel=e=>{e.preventDefault();zoom=Math.max(.5,Math.min(5,zoom*Math.exp(-e.deltaY*.001)));draw()}
+$('play').onclick=()=>{if(playing)return stop();if(!ready)return;$('play').textContent='Пауза';playing=setInterval(()=>{$('phase').value=(Number($('phase').value)+1)%12;draw()},185)}
+$('phase').oninput=$('model').onchange=$('ghost').onchange=draw;$('reset').onclick=reset;$('pairs').onchange=change
+window.onresize=draw;change()
+</script></body></html>
