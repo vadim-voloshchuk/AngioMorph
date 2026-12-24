@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline'; connect-src 'none'; img-src 'none'"><title>AngioMorph · Пространственная выборка</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a131d;color:#eef6fa;font:15px/1.53 system-ui,sans-serif}
+main,header>div{max-width:1536px;margin:auto;padding:0 clamp(16px,3.8vw,60px)}header{border-bottom:1px solid #293844;margin-bottom:26px}header>div,.row,nav,.legend{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div,.row{justify-content:space-between}header>div{min-height:62px;padding-block:12px}nav{gap:20px}a{color:#8ce4d6;text-decoration:none}a:hover{text-decoration:underline}b.logo{font-size:20px;letter-spacing:-.7px}b.logo span{color:#54d9c4}h1{font-size:clamp(26px,3vw,42px);line-height:1.16;letter-spacing:-.03em;margin:8px 0 12px}p{max-width:90ch;color:#b9c9d7;margin:8px 0 16px}
+small,.eyebrow{font-size:12px;color:#93acbf}.eyebrow{letter-spacing:.13em;text-transform:uppercase}button,select{color:#edf7ff;background:#172837;border:1px solid #324a60;border-radius:8px;padding:8px 10px;font:inherit;max-width:100%}button{cursor:pointer}button:hover,select:hover{border-color:#5ebcae}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #fcb776;outline-offset:3px}
+.controls{margin:22px 0 16px;display:flex;align-items:end;gap:14px;flex-wrap:wrap}.controls label{color:#a7bacb;font-size:13px;display:grid;min-width:0;gap:5px}.controls select{font-size:15px}.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.slot{border:1px solid #304457;overflow:hidden;border-radius:14px;background:#102131;min-width:0}.slot .row{padding:12px 16px}.slot h2{font-size:17px;font-weight:600;line-height:1.3;margin:0}.slot a{font-size:14px}.slot canvas{display:block;width:100%;height:clamp(300px,49vw,67vh);background:radial-gradient(ellipse at 50% 46%,#142e40,#07111c 87%);touch-action:none;cursor:grab}.slot canvas:active{cursor:grabbing}.legend{margin:16px 0 10px;color:#b5c7d8;font-size:14px}.bar{width:120px;height:7px;border-radius:5px;background:linear-gradient(90deg,#fca65a,#51e0cc)}input{accent-color:#54d9c4;max-width:100%}footer{margin:24px 0;border-top:1px solid #304457;padding:14px 0 18px;font-size:14px}
+@media(max-width:740px){.slots{grid-template-columns:1fr}.slot canvas{height:clamp(260px,68vw,420px)}.controls{gap:10px}.slot .row{padding:10px 12px}header>div{gap:5px}nav{font-size:14px}.slot h2{font-size:16px}}
+</style></head>
+<body><header><div><b class="logo">Angio<span>Morph</span></b><nav><a href="six.html">Атлас 3D / 4D</a><a href="eight.html">Результаты проверки</a></nav></div></header>
+<main><div class="eyebrow">Исследовательская серия 08 · 6 исследований</div><h1>Как распределены 7 000 точек</h1>
+<p>Оба облака получены из одного пересечения двух проекций. В режиме выбора из четырёх предпочтение получает точка, расположенная дальше от своих соседей. Вращение и масштаб связаны. Выберите участок и сравните, как разные способы отбора представляют тонкие структуры.</p>
+<div class="controls">
+<label>Входные ракурсы<select id="case"></select></label>
+<label>Сравнение справа<select id="mode"><option value="best">Кубы 16³ · выбор из четырёх</option><option value="local" selected>Кубы 16³ · равномерно</option><option value="axis">Кубы 16³ · с весом осей</option></select></label>
+<label>Цвет<select id="color"><option value="repeat">Повторяемость</option><option value="depth">Глубина</option></select></label>
+<button id="front">Спереди</button><button id="side">Сбоку</button><button id="reset">Сбросить</button>
+</div>
+<div class="slots">
+<section class="slot"><div class="row"><h2>Исходная выборка</h2><a id="link0" download>Скачать PLY</a></div><canvas id="canvas0" aria-label="Исходный метод" tabindex="0"></canvas><div class="row"><small>Систематический отбор</small><small id="freq0"></small></div></section>
+<section class="slot"><div class="row"><h2 id="title"></h2><a id="link1" download>Скачать PLY</a></div><canvas id="canvas1" aria-label="Отбор внутри кубов" tabindex="0"></canvas><div class="row"><small>Локальные квоты</small><small id="freq1"></small></div></section>
+</div>
+<div class="row"><div class="legend"><span id="low">0 повторов</span><span class="bar"></span><span id="high">7 повторов</span></div><div class="legend"><label for="zoom">Масштаб</label><input id="zoom" type="range" min="0.5" max="4" step="0.05" value="1"><span id="value"></span></div></div>
+<small>Тяните мышью или пальцем для поворота. Shift с перетаскиванием смещает вид. Стрелки поворачивают модель, колёсико меняет масштаб.</small>
+<footer><strong>Как читать цвет</strong><p>Показана первая из восьми заранее заданных выборок. Повтор засчитывается, если в другом отборе точка нашлась в пределах трёх шагов сетки. Эта оценка характеризует воспроизводимость отбора на той же форме. Она не устанавливает анатомическую достоверность сосуда, его диаметр или наличие развилки.</p>
+<p>Две панели используют одинаковые параметры камеры. Размер точек на экране служит для просмотра. Метрики получены отдельным рендером на контрольном ракурсе. Файлы PLY содержат координаты в единицах модели, счётчик повторов и цвет.</p></footer></main>
+<script>
+'use strict';
+const data=/*DATA*/, el=id=>document.getElementById(id);
+let clouds=[],origin=[],radius=1,angle=-.44,tilt=.25,dx=0,dy=0,grab=null,pending=false;
+for(const d of data)el('case').add(new Option(d.label));
+function unpack(d){
+ const raw=atob(d.points),buf=new Uint8Array(raw.length);
+ for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);
+ return new Float32Array(buf.buffer)
+}
+function select(){
+ const s=data[el('case').selectedIndex].samples,m=el('mode');
+ el('title').textContent=m.options[m.selectedIndex].text;
+ let min=[Infinity,Infinity,Infinity],max=min.map(x=>-x);
+ clouds=[s.linear,s[m.value]].map((d,j)=>{
+  let a=unpack(d),count=0;
+  el('link'+j).href=d.path;
+  for(let i=0;i<a.length;i+=4){count+=a[i+3];for(let k=0;k<3;k++){min[k]=Math.min(min[k],a[i+k]);max[k]=Math.max(max[k],a[i+k])}}
+  el('freq'+j).textContent='Среднее '+(4*count/a.length).toFixed(2).replace('.',',')+' из 7';
+  return a
+ });
+ origin=min.map((x,k)=>(x+max[k])/2);radius=1;
+ for(const a of clouds)for(let i=0;i<a.length;i+=4)radius=Math.max(radius,Math.hypot(a[i]-origin[0],a[i+1]-origin[1],a[i+2]-origin[2]));
+ draw()
+}
+const colors=Array.from({length:8},(_,k)=>Array.from({length:12},(_,b)=>{
+ const t=k/7,c=document.createElement('canvas');c.width=c.height=20;
+ const a=c.getContext('2d'),g=a.createRadialGradient(7,6,0,10,10,10);
+ const rgb=[252-171*t,166+58*t,90+114*t].map(x=>x*(.58+.42*b/11));
+ for(const [p,l] of [[0,1.35],[.44,1],[.92,.56],[1,.42]])g.addColorStop(p,'rgb('+rgb.map(v=>Math.round(Math.min(255,l*v))).join(',')+')');
+ a.fillStyle=g;a.beginPath();a.arc(10,10,10,0,2*Math.PI);a.fill();return c
+}));
+function draw(){
+ pending=false;
+ const depth=el('color').value==='depth',scale=+el('zoom').value;
+ el('value').textContent=scale.toFixed(2).replace('.',',')+'×';
+ el('low').textContent=depth?'Дальше':'0 повторов';el('high').textContent=depth?'Ближе':'7 повторов';
+ const ca=Math.cos(angle),sa=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt);
+ clouds.forEach((v,j)=>{
+  const c=el('canvas'+j),a=c.getContext('2d'),ratio=Math.min(devicePixelRatio||1,2);
+  const w=Math.round(c.clientWidth*ratio),h=Math.round(c.clientHeight*ratio);
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  a.clearRect(0,0,w,h);
+  const L=Math.min(w,h)*.47*scale/radius,r=Math.max(1.05*ratio,.55*L),pts=[];
+  for(let i=0;i<v.length;i+=4){
+   let x=v[i]-origin[0],y=v[i+1]-origin[1],z=v[i+2]-origin[2],u=ca*x-sa*y,d=ca*y+sa*x;
+   const xx=w*(.5+dx)+L*u,yy=h*(.5+dy)-L*(z*ct-st*d),zz=(ct*d+st*z)/radius;
+   if(xx< -r||xx>w+r||yy< -r||yy>h+r)continue;
+   const q=Math.min(1,Math.max(0,.5-.5*zz));
+   pts.push([xx,yy,q,depth?Math.round(q*7):v[i+3]])
+  }
+  pts.sort((a,b)=>a[2]-b[2]);
+  for(let [x,y,t,k] of pts)a.drawImage(colors[k][Math.round(11*t)],x-r,y-r,2*r,2*r)
+ })
+}
+function refresh(){if(!pending){pending=true;requestAnimationFrame(draw)}}
+function reset(){angle=-.44;tilt=.25;dx=0;dy=0;el('zoom').value='1';draw()}
+el('case').onchange=()=>{select();reset()};el('mode').onchange=select;
+el('zoom').oninput=el('color').onchange=refresh;el('reset').onclick=reset;
+el('front').onclick=()=>{angle=tilt=0;draw()};el('side').onclick=()=>{angle=Math.PI/2;tilt=0;draw()};
+for(const c of document.querySelectorAll('canvas')){
+ c.onpointerdown=e=>{grab=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(!grab)return;const x=e.clientX-grab[0],y=e.clientY-grab[1];grab=[e.clientX,e.clientY];if(e.shiftKey){dx+=x/c.clientWidth;dy+=y/c.clientHeight}else{angle+=.009*x;tilt+=.009*y}refresh()};
+ c.onpointercancel=c.onlostpointercapture=c.onpointerup=()=>{grab=null};
+ c.onwheel=e=>{e.preventDefault();el('zoom').value=+el('zoom').value*Math.exp(-.0014*e.deltaY);refresh()};
+ c.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();angle+=.12*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));tilt+=.12*((e.key==='ArrowDown')-(e.key==='ArrowUp'));refresh()}}
+}
+window.onresize=refresh;select()
+</script></body></html>

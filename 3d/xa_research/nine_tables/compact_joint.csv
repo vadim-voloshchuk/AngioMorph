@@ -1,0 +1,9 @@
+split,method,success,trees,pairs,seeds,runs
+initial,cube16_uniform,0,0,0,0,0
+initial,medoid,1,3,8,4,33
+initial,axis,1,3,9,4,36
+initial,blend,1,3,9,4,36
+repeat,cube16_uniform,0,0,0,0,0
+repeat,medoid,1,3,8,4,32
+repeat,axis,1,3,9,4,36
+repeat,blend,1,3,9,4,36
