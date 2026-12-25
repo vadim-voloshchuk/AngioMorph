@@ -77,5 +77,8 @@ if __name__ == "__main__":
     massive_lazy_df = create_lazy_df(size=1_000_000)
     
     # Запускаем конвейер
-    pipeline_lazy_frame(lf=massive_lazy_df, transform_func=lazy_frame_cleaner, output_path="data_lake/cleaned_users.parquet",
+    pipeline_lazy_frame(
+        lf=massive_lazy_df,
+        transform_func=lazy_frame_cleaner,
+        output_path="data_lake/cleaned_users.parquet",
         row_group_size=100_000)

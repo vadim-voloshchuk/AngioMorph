@@ -22,7 +22,9 @@ def expected_devices_dataframe() -> pl.DataFrame:
         "os": ["Android", "iOS"]
     })
 
-def test_process_split(tmp_path: Path, expected_users_dataframe: pl.DataFrame, expected_devices_dataframe: pl.DataFrame):
+def test_process_split(
+    tmp_path: Path, expected_users_dataframe: pl.DataFrame, expected_devices_dataframe: pl.DataFrame
+):
     test_file = tmp_path / "task_3.json"
     json_data = [
         {"type": "user", "user_id": 1, "name": "Alex"},
