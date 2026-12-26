@@ -7,7 +7,16 @@ from polars.testing import assert_frame_equal
 
 
 def region_summary(df: pl.DataFrame) -> pl.DataFrame:
-    raise NotImplementedError
+    df = df.group_by("region").agg(
+        mean_rev=pl.col("revenue").mean(),
+        median_rev=pl.col("revenue").median(),
+        min_rev=pl.col("revenue").min(),
+        max_rev=pl.col("revenue").max(),
+        corr_rev_orders=pl.corr("revenue", "orders"),
+                             )
+    df = df.sort("mean_rev", descending=True)
+    return df
+
 
 @pytest.fixture
 def sample_df() -> pl.DataFrame:
