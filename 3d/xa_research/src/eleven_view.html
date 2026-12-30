@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>AngioMorph · Контраст и движение</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153746;background:#edf3f4;font:16px/1.53 "Segoe UI",sans-serif}main,header>div{max-width:1370px;margin:auto;padding:21px clamp(14px,4vw,60px)}
+header{background:#0b2431;color:#fff}header>div,nav,.tools,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{margin-left:auto}a{color:#92ebd9}header b{font-size:22px}i,.eyebrow{font-style:normal;color:#6ce3c9}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:1.55px;color:#007668}h1{font-size:clamp(25px,3vw,38px);letter-spacing:-.7px;line-height:1.2;margin:9px 0 18px}
+select,button{font:inherit;font-weight:600;max-width:100%;border:1px solid #b5c9ca;border-radius:8px;color:#143d46;background:white;padding:8px 14px;cursor:pointer}
+button[aria-pressed=true]{background:#0c4650;color:white;border-color:#0c4650}button:hover,select:hover{border-color:#008b77}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:#405f6a}select{font-size:15px}.tools{margin:14px 0 19px}
+section{margin-top:16px;background:#fff;border:1px solid #d5e0e1;border-radius:14px;padding:clamp(13px,2.1vw,28px)}
+h2{font-size:23px;line-height:1.25;margin:0}p{max-width:94ch;margin:10px 0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #e0e9eb;padding:11px 13px;white-space:nowrap}th{font-size:14px;color:#476570;background:#f2f7f8}tr:hover{background:#f6fafb}th:first-child,td:first-child{text-align:left}
+tr.em{background:#e2f5ef;color:#08483e;font-weight:650}footer{margin:15px 3px;color:#526b76;font-size:14px}.result{padding:10px 15px;border-left:4px solid #018a77;background:#edf9f5;margin:16px 0 0}
+@media(max-width:720px){.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px}button{font-size:14px;padding:9px 6px}nav{margin-left:0}th,td{font-size:14px;padding:8px}}
+</style></head>
+<body><header><div><b>Angio<i>Morph</i> / XA</b><nav><a href="ELEVEN.md">Результаты</a><a href="ELEVEN_METHODS.md">Методика</a></nav></div></header>
+<main><div class="eyebrow">СЕРИЯ 11 &nbsp; / &nbsp; АНГИОГРАФИЯ</div>
+<h1>Как контраст и движение влияют на реконструкцию</h1>
+<div class="tabs" id="tabs"></div><section>
+<h2 id="question"></h2><p id="explain"></p><div id="tools" class="tools"></div>
+<div class="scroll"><table id="board"></table></div><p class="result" id="answer"></p>
+</section>
+<footer>Сводные результаты исследовательского прототипа. Сравнивайте строки в пределах одной таблицы. Пять исследований с контрольным ракурсом использованы повторно. Независимого пространственного эталона для них нет.</footer>
+</main><script>
+const data=/*TABLES*/, el=id=>document.getElementById(id);
+const groups={all457:'Все 457 кадров',selected173:'Высокая видимость · 173',other284:'Остальные · 284'};
+const method={
+  static:'Статика',motion:'Только движение',steady:'Постоянная видимость',shape:'Уточнение формы',abundance:'Без локальных задержек',
+  transport:'Движение и заполнение',shuffled:'Перемешанные задержки',backwards:'Обратный порядок',halfbeat:'Сдвиг на полцикла',frozen:'Без деформации',unrefined:'Без поправки координат',
+  temporal:'Временная разность',spatial:'Пространственный фильтр',rigid:'Общий сдвиг',local:'Локальное совмещение',layers:'Разделение слоёв',
+  junction10:'Серия 10',geometry:'Геометрия',profile:'Профиль сигнала',strict_t50:'Время полумаксимума',joint:'Совместная оценка',joint_shuffle:'Перестановка профилей',joint_center:'Уточнение центра',
+  motion_only:'Движение без контраста',instant:'Без задержек',transport_static:'Заполнение без движения',heart_transport:'Сердце и контраст',breath_transport:'Дыхание и контраст',two_clocks:'Два времени инъекции',single_clock:'Общее время инъекции',slow:'Замедление',reversed:'Обратное течение',oracle:'Известные параметры'
+};
+const names=['3D и 4D','Контраст на снимке','Развилки','Фантом'];
+const cards=[
+ ['Есть ли преимущество у 4D?','Модель получает две проекции. В режиме с синхронизацией из третьего видео берутся фаза и общий уровень контраста. В режиме без синхронизации оценки усредняются по фазам.','На всех 457 кадрах с синхронизацией и исходной площадью движение немного повысило Dice, но снизило F1 осей. Статическая модель остаётся основной.'],
+ ['Как выделить сосуд на кадре?','Метод обрабатывает оцениваемый снимок. В проверке по блокам фон строится по двум другим интервалам. Сравнение проводится при одинаковой доле выбранной площади.','При 3 % площади на всех 457 кадрах разделение слоёв повысило Dice в обоих режимах. Это результат выделения сосуда в 2D.'],
+ ['Повторяются ли совпадения узлов?','Строгая проверка учитывает положение узла и направление всех трёх рукавов. Последний столбец считает узлы с совпадениями минимум на трёх кадрах. Для сдвигов приведено среднее по восьми вариантам.','В основной проверке ни один заранее выбранный узел не прошёл критерий трёх кадров. При повороте направлений также встречаются единичные совпадения.'],
+ ['Можно ли восстановить время инъекции?','Искусственное дерево с известной формой. Две входные проекции задают параметры переноса, третья проверяет прогноз. Чем меньше нормированная ошибка, тем лучше.','В среднем по 32 сценариям раздельное время инъекций улучшило прогноз. Это проверка на фантомах. Геометрия известна заранее.']
+];
+let section=0;
+function choose(id,label,opts) {
+  const box=document.createElement('label'), s=document.createElement('select');s.id=id;
+  for(const [k,v] of Object.entries(opts))s.add(new Option(v,k));
+  s.onchange=draw;box.append(label,s);el('tools').appendChild(box);
+}
+function display(i){
+  section=i;
+  [...el('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+  ['question','explain','answer'].forEach((id,j)=>el(id).textContent=cards[i][j]);
+  el('tools').replaceChildren();
+  if(i===0){choose('set','Кадры',groups);choose('clock','Синхронизация',{clock:'По сигналу третьего видео',blind:'Без третьего видео'});choose('draw','Площадь силуэта',{native:'Исходная',fixed_area:'Как у статики'})}
+  if(i===1){choose('set','Кадры',{all457:'Все 457 кадров',high173:'Высокая видимость · 173',weak284:'Остальные · 284'});choose('block','Оценка фона',{full:'По всей серии',block:'По другим блокам'});choose('budget','Площадь',{'0.03':'3 %','0.01':'1 %','0.05':'5 %'})}
+  if(i===2){choose('set','Кадры',{all457:'Все 457 кадров',visible173:'Высокая видимость · 173'});choose('control','Контроль',{projected:'Прямая проекция',rotate_minus60:'Поворот −60°',rotate_plus60:'Поворот +60°',shift8_mean:'Сдвиги в 8 направлениях'})}
+  if(i===3)choose('sample','Сценарий',{all:'Все 32 сценария',clean:'Базовый',heart:'Сердце',breath:'Дыхание',motion:'Оба движения',gaps:'Пропуски кадров',lag:'Задержка инъекции',combined:'Совместные помехи',mismatch:'Ошибка модели'});
+  draw()
+}
+function draw(){
+ const v=id=>el(id).value;
+ let rows,fields;
+ if(section===0){
+   rows=data['field_'+v('clock')+'_summary'].filter(x=>x.subset===v('set')&&x.render===v('draw'));
+   fields={dice:'Dice',axis_f1:'F1 осей',thin:'Покрытие тонких осей',axis_precision:'Точность осей'};
+ } else if(section===1){
+   rows=data.layers_summary.filter(x=>x.group===v('set')&&x.mode===v('block')&&x.pixel_fraction===v('budget'));
+   fields={dice:'Dice',precision:'Точность',recall:'Полнота',thin_axis:'Тонкие оси'};
+ } else if(section===2){
+   rows=data.branches_summary.filter(x=>x.subset===v('set')&&x.control===v('control'));
+   fields={nodes:'Кандидаты',hits:'Совпадения',unique:'Разные узлы',repeated:'Узлы ≥ 3 кадров'};
+ } else {
+   rows=data.transport_summary.filter(x=>x.case===v('sample'));
+   fields={dice:'Dice',nrmse:'Ошибка NRMSE',recall:'Полнота',terminal_recall:'Концевые ветви'};
+ }
+ const label=(x,k)=>Number(x[k]).toLocaleString('ru-RU',{minimumFractionDigits:section===2?0:5,maximumFractionDigits:section===2?3:5});
+ const tr=rows.map(x=>'<tr class="'+(['static','transport','layers','joint','two_clocks'].includes(x.method)?'em':'')+'"><td>'+method[x.method]+'</td>'+Object.keys(fields).map(k=>'<td>'+label(x,k)+'</td>').join('')+'</tr>');
+ el('board').innerHTML='<thead><tr><th>Метод</th>'+Object.values(fields).map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+tr.join('')+'</tbody>';
+}
+names.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>display(i);el('tabs').appendChild(b)});display(0)
+</script></body></html>

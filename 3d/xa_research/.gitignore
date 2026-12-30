@@ -74,3 +74,12 @@
 !ten_tables/
 !ten_tables/*.csv
 !src/inspect10_view.html
+
+!ELEVEN.md
+!ELEVEN_METHODS.md
+!run_eleven.py
+!eleven.html
+!eleven_tables/
+!eleven_tables/*.csv
+!src/eleven_view.html
+!AngioMorph_Demo.zip

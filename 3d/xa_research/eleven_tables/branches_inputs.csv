@@ -1,0 +1,2 @@
+pairs,eligible_input_roots,possible_pairs,alternatives,assigned,rejected_input_roots,tracked_arms,both_onsets,joint_arms,comparable_onsets,any_comparable,three_comparable,comparable_proxy,full_proxy,changed_t50_vs_profile,changed_profile,changed_geometry,changed_shuffle
+15,1425,944,1607,297,831,4275,238,891,5,4,0,458,60,0,41,59,62
