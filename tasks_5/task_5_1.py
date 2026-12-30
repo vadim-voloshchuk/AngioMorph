@@ -7,7 +7,18 @@ from polars.testing import assert_frame_equal
 
 
 def region_summary(df: pl.DataFrame) -> pl.DataFrame:
-    raise NotImplementedError
+    return (
+        df.group_by("region")
+        .agg(
+            pl.col("revenue").mean().alias("mean_rev"),
+            pl.col("revenue").median().alias("median_rev"),
+            pl.col("revenue").min().alias("min_rev"),
+            pl.col("revenue").max().alias("max_rev"),
+            pl.corr("revenue", "orders").alias("corr_rev_orders"),
+        )
+        .sort("mean_rev", descending=True)
+    )
+
 
 @pytest.fixture
 def sample_df() -> pl.DataFrame:
@@ -62,8 +73,16 @@ def test_region_summary(sample_df: pl.DataFrame) -> None:
     }
     assert actual["region"].to_list() == ["Москва", "Казань", "Екатеринбург"]
     assert_frame_equal(
-        actual.select(["region", "mean_rev", "median_rev", "min_rev", "max_rev", "corr_rev_orders"]),
+        actual.select(
+            ["region", "mean_rev", "median_rev", "min_rev", "max_rev", "corr_rev_orders"]
+        ),
         expected,
         check_exact=False,
         rel_tol=1e-2,
     )
+
+
+if __name__ == "__main__":
+    df = sample_df.__wrapped__()
+    print(df)
+    print(region_summary(df))

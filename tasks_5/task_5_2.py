@@ -6,7 +6,20 @@ import pytest
 
 
 def top3_diff_from_mean(df: pl.DataFrame) -> pl.DataFrame:
-    raise NotImplementedError
+    return (
+        (
+            df.with_columns(
+                (pl.col("revenue") - pl.col("revenue").mean().over("region")).alias(
+                    "diff_from_mean"
+                )
+            )
+        )
+        .filter(pl.col("diff_from_mean") > 0)
+        .sort("diff_from_mean", descending=True)
+        .group_by("region", maintain_order=True)
+        .head(3)
+    )
+
 
 @pytest.fixture
 def sample_df() -> pl.DataFrame:
@@ -42,9 +55,7 @@ def test_top3_diff_from_mean(sample_df: pl.DataFrame) -> None:
         sample_df.with_columns(
             diff_from_mean=pl.col("revenue") - pl.col("revenue").mean().over("region")
         )
-        .with_columns(
-            rank_in_reg=pl.col("diff_from_mean").rank(descending=True).over("region")
-        )
+        .with_columns(rank_in_reg=pl.col("diff_from_mean").rank(descending=True).over("region"))
         .filter(pl.col("rank_in_reg") <= 3)
         .drop("rank_in_reg")
     )
@@ -59,3 +70,9 @@ def test_top3_diff_from_mean(sample_df: pl.DataFrame) -> None:
     expected_sorted = expected.sort(["region", "diff_from_mean"], descending=[False, True])
     assert actual_sorted["region"].to_list() == expected_sorted["region"].to_list()
     assert actual_sorted["date"].to_list() == expected_sorted["date"].to_list()
+
+
+if __name__ == "__main__":
+    df = sample_df.__wrapped__()
+    print(df)
+    print(top3_diff_from_mean(df))
